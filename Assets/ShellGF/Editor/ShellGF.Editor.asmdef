@@ -1,0 +1,7 @@
+{
+  "name": "ShellGF.Editor",
+  "rootNamespace": "ShellGF.Editor",
+  "references": ["UnityEngine.UI", "Unity.TextMeshPro", "ShellGF.Runtime", "ShellGF.UI", "ShellGF.Scenes", "ShellGF.Audio", "ShellGF.Resources", "ShellGF.Configuration", "ShellGF.Pooling", "ShellGF.Localization", "ShellGF.Saving", "ShellGF.Game", "Unity.Addressables.Editor"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

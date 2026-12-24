@@ -1,0 +1,989 @@
+{
+  "id": "furniture-kit",
+  "name": "Furniture Kit",
+  "author": "Kenney",
+  "url": "https://kenney.nl/assets/furniture-kit",
+  "license": "CC0-1.0",
+  "models": [
+    {
+      "id": "furniture-kit/bathroomcabinet",
+      "name": "Bathroomcabinet",
+      "file": "packs/furniture-kit/bathroomcabinet.glb",
+      "size": 7216,
+      "thumb": "packs/furniture-kit/thumbs/bathroomcabinet.webp"
+    },
+    {
+      "id": "furniture-kit/bathroomcabinetdrawer",
+      "name": "Bathroomcabinetdrawer",
+      "file": "packs/furniture-kit/bathroomcabinetdrawer.glb",
+      "size": 34744,
+      "thumb": "packs/furniture-kit/thumbs/bathroomcabinetdrawer.webp"
+    },
+    {
+      "id": "furniture-kit/bathroommirror",
+      "name": "Bathroommirror",
+      "file": "packs/furniture-kit/bathroommirror.glb",
+      "size": 6792,
+      "thumb": "packs/furniture-kit/thumbs/bathroommirror.webp"
+    },
+    {
+      "id": "furniture-kit/bathroomsink",
+      "name": "Bathroomsink",
+      "file": "packs/furniture-kit/bathroomsink.glb",
+      "size": 22536,
+      "thumb": "packs/furniture-kit/thumbs/bathroomsink.webp"
+    },
+    {
+      "id": "furniture-kit/bathroomsinksquare",
+      "name": "Bathroomsinksquare",
+      "file": "packs/furniture-kit/bathroomsinksquare.glb",
+      "size": 15108,
+      "thumb": "packs/furniture-kit/thumbs/bathroomsinksquare.webp"
+    },
+    {
+      "id": "furniture-kit/bathtub",
+      "name": "Bathtub",
+      "file": "packs/furniture-kit/bathtub.glb",
+      "size": 35500,
+      "thumb": "packs/furniture-kit/thumbs/bathtub.webp"
+    },
+    {
+      "id": "furniture-kit/bear",
+      "name": "Bear",
+      "file": "packs/furniture-kit/bear.glb",
+      "size": 11884,
+      "thumb": "packs/furniture-kit/thumbs/bear.webp"
+    },
+    {
+      "id": "furniture-kit/bedbunk",
+      "name": "Bedbunk",
+      "file": "packs/furniture-kit/bedbunk.glb",
+      "size": 40784,
+      "thumb": "packs/furniture-kit/thumbs/bedbunk.webp"
+    },
+    {
+      "id": "furniture-kit/beddouble",
+      "name": "Beddouble",
+      "file": "packs/furniture-kit/beddouble.glb",
+      "size": 23368,
+      "thumb": "packs/furniture-kit/thumbs/beddouble.webp"
+    },
+    {
+      "id": "furniture-kit/bedsingle",
+      "name": "Bedsingle",
+      "file": "packs/furniture-kit/bedsingle.glb",
+      "size": 18636,
+      "thumb": "packs/furniture-kit/thumbs/bedsingle.webp"
+    },
+    {
+      "id": "furniture-kit/bench",
+      "name": "Bench",
+      "file": "packs/furniture-kit/bench.glb",
+      "size": 10756,
+      "thumb": "packs/furniture-kit/thumbs/bench.webp"
+    },
+    {
+      "id": "furniture-kit/benchcushion",
+      "name": "Benchcushion",
+      "file": "packs/furniture-kit/benchcushion.glb",
+      "size": 12500,
+      "thumb": "packs/furniture-kit/thumbs/benchcushion.webp"
+    },
+    {
+      "id": "furniture-kit/benchcushionlow",
+      "name": "Benchcushionlow",
+      "file": "packs/furniture-kit/benchcushionlow.glb",
+      "size": 10268,
+      "thumb": "packs/furniture-kit/thumbs/benchcushionlow.webp"
+    },
+    {
+      "id": "furniture-kit/bookcaseclosed",
+      "name": "Bookcaseclosed",
+      "file": "packs/furniture-kit/bookcaseclosed.glb",
+      "size": 23132,
+      "thumb": "packs/furniture-kit/thumbs/bookcaseclosed.webp"
+    },
+    {
+      "id": "furniture-kit/bookcasecloseddoors",
+      "name": "Bookcasecloseddoors",
+      "file": "packs/furniture-kit/bookcasecloseddoors.glb",
+      "size": 22644,
+      "thumb": "packs/furniture-kit/thumbs/bookcasecloseddoors.webp"
+    },
+    {
+      "id": "furniture-kit/bookcaseclosedwide",
+      "name": "Bookcaseclosedwide",
+      "file": "packs/furniture-kit/bookcaseclosedwide.glb",
+      "size": 23140,
+      "thumb": "packs/furniture-kit/thumbs/bookcaseclosedwide.webp"
+    },
+    {
+      "id": "furniture-kit/bookcaseopen",
+      "name": "Bookcaseopen",
+      "file": "packs/furniture-kit/bookcaseopen.glb",
+      "size": 18020,
+      "thumb": "packs/furniture-kit/thumbs/bookcaseopen.webp"
+    },
+    {
+      "id": "furniture-kit/bookcaseopenlow",
+      "name": "Bookcaseopenlow",
+      "file": "packs/furniture-kit/bookcaseopenlow.glb",
+      "size": 11520,
+      "thumb": "packs/furniture-kit/thumbs/bookcaseopenlow.webp"
+    },
+    {
+      "id": "furniture-kit/books",
+      "name": "Books",
+      "file": "packs/furniture-kit/books.glb",
+      "size": 6864,
+      "thumb": "packs/furniture-kit/thumbs/books.webp"
+    },
+    {
+      "id": "furniture-kit/cabinetbed",
+      "name": "Cabinetbed",
+      "file": "packs/furniture-kit/cabinetbed.glb",
+      "size": 7496,
+      "thumb": "packs/furniture-kit/thumbs/cabinetbed.webp"
+    },
+    {
+      "id": "furniture-kit/cabinetbeddrawer",
+      "name": "Cabinetbeddrawer",
+      "file": "packs/furniture-kit/cabinetbeddrawer.glb",
+      "size": 16088,
+      "thumb": "packs/furniture-kit/thumbs/cabinetbeddrawer.webp"
+    },
+    {
+      "id": "furniture-kit/cabinetbeddrawertable",
+      "name": "Cabinetbeddrawertable",
+      "file": "packs/furniture-kit/cabinetbeddrawertable.glb",
+      "size": 12200,
+      "thumb": "packs/furniture-kit/thumbs/cabinetbeddrawertable.webp"
+    },
+    {
+      "id": "furniture-kit/cabinettelevision",
+      "name": "Cabinettelevision",
+      "file": "packs/furniture-kit/cabinettelevision.glb",
+      "size": 10524,
+      "thumb": "packs/furniture-kit/thumbs/cabinettelevision.webp"
+    },
+    {
+      "id": "furniture-kit/cabinettelevisiondoors",
+      "name": "Cabinettelevisiondoors",
+      "file": "packs/furniture-kit/cabinettelevisiondoors.glb",
+      "size": 16876,
+      "thumb": "packs/furniture-kit/thumbs/cabinettelevisiondoors.webp"
+    },
+    {
+      "id": "furniture-kit/cardboardboxclosed",
+      "name": "Cardboardboxclosed",
+      "file": "packs/furniture-kit/cardboardboxclosed.glb",
+      "size": 5400,
+      "thumb": "packs/furniture-kit/thumbs/cardboardboxclosed.webp"
+    },
+    {
+      "id": "furniture-kit/cardboardboxopen",
+      "name": "Cardboardboxopen",
+      "file": "packs/furniture-kit/cardboardboxopen.glb",
+      "size": 5404,
+      "thumb": "packs/furniture-kit/thumbs/cardboardboxopen.webp"
+    },
+    {
+      "id": "furniture-kit/ceilingfan",
+      "name": "Ceilingfan",
+      "file": "packs/furniture-kit/ceilingfan.glb",
+      "size": 15284,
+      "thumb": "packs/furniture-kit/thumbs/ceilingfan.webp"
+    },
+    {
+      "id": "furniture-kit/chair",
+      "name": "Chair",
+      "file": "packs/furniture-kit/chair.glb",
+      "size": 10756,
+      "thumb": "packs/furniture-kit/thumbs/chair.webp"
+    },
+    {
+      "id": "furniture-kit/chaircushion",
+      "name": "Chaircushion",
+      "file": "packs/furniture-kit/chaircushion.glb",
+      "size": 12588,
+      "thumb": "packs/furniture-kit/thumbs/chaircushion.webp"
+    },
+    {
+      "id": "furniture-kit/chairdesk",
+      "name": "Chairdesk",
+      "file": "packs/furniture-kit/chairdesk.glb",
+      "size": 39016,
+      "thumb": "packs/furniture-kit/thumbs/chairdesk.webp"
+    },
+    {
+      "id": "furniture-kit/chairmoderncushion",
+      "name": "Chairmoderncushion",
+      "file": "packs/furniture-kit/chairmoderncushion.glb",
+      "size": 7376,
+      "thumb": "packs/furniture-kit/thumbs/chairmoderncushion.webp"
+    },
+    {
+      "id": "furniture-kit/chairmodernframecushion",
+      "name": "Chairmodernframecushion",
+      "file": "packs/furniture-kit/chairmodernframecushion.glb",
+      "size": 18592,
+      "thumb": "packs/furniture-kit/thumbs/chairmodernframecushion.webp"
+    },
+    {
+      "id": "furniture-kit/chairrounded",
+      "name": "Chairrounded",
+      "file": "packs/furniture-kit/chairrounded.glb",
+      "size": 17156,
+      "thumb": "packs/furniture-kit/thumbs/chairrounded.webp"
+    },
+    {
+      "id": "furniture-kit/coatrack",
+      "name": "Coatrack",
+      "file": "packs/furniture-kit/coatrack.glb",
+      "size": 9948,
+      "thumb": "packs/furniture-kit/thumbs/coatrack.webp"
+    },
+    {
+      "id": "furniture-kit/coatrackstanding",
+      "name": "Coatrackstanding",
+      "file": "packs/furniture-kit/coatrackstanding.glb",
+      "size": 13288,
+      "thumb": "packs/furniture-kit/thumbs/coatrackstanding.webp"
+    },
+    {
+      "id": "furniture-kit/computerkeyboard",
+      "name": "Computerkeyboard",
+      "file": "packs/furniture-kit/computerkeyboard.glb",
+      "size": 3476,
+      "thumb": "packs/furniture-kit/thumbs/computerkeyboard.webp"
+    },
+    {
+      "id": "furniture-kit/computermouse",
+      "name": "Computermouse",
+      "file": "packs/furniture-kit/computermouse.glb",
+      "size": 5868,
+      "thumb": "packs/furniture-kit/thumbs/computermouse.webp"
+    },
+    {
+      "id": "furniture-kit/computerscreen",
+      "name": "Computerscreen",
+      "file": "packs/furniture-kit/computerscreen.glb",
+      "size": 6404,
+      "thumb": "packs/furniture-kit/thumbs/computerscreen.webp"
+    },
+    {
+      "id": "furniture-kit/desk",
+      "name": "Desk",
+      "file": "packs/furniture-kit/desk.glb",
+      "size": 15048,
+      "thumb": "packs/furniture-kit/thumbs/desk.webp"
+    },
+    {
+      "id": "furniture-kit/deskcorner",
+      "name": "Deskcorner",
+      "file": "packs/furniture-kit/deskcorner.glb",
+      "size": 17984,
+      "thumb": "packs/furniture-kit/thumbs/deskcorner.webp"
+    },
+    {
+      "id": "furniture-kit/doorway",
+      "name": "Doorway",
+      "file": "packs/furniture-kit/doorway.glb",
+      "size": 14532,
+      "thumb": "packs/furniture-kit/thumbs/doorway.webp"
+    },
+    {
+      "id": "furniture-kit/doorwayfront",
+      "name": "Doorwayfront",
+      "file": "packs/furniture-kit/doorwayfront.glb",
+      "size": 13016,
+      "thumb": "packs/furniture-kit/thumbs/doorwayfront.webp"
+    },
+    {
+      "id": "furniture-kit/doorwayopen",
+      "name": "Doorwayopen",
+      "file": "packs/furniture-kit/doorwayopen.glb",
+      "size": 3256,
+      "thumb": "packs/furniture-kit/thumbs/doorwayopen.webp"
+    },
+    {
+      "id": "furniture-kit/dryer",
+      "name": "Dryer",
+      "file": "packs/furniture-kit/dryer.glb",
+      "size": 17760,
+      "thumb": "packs/furniture-kit/thumbs/dryer.webp"
+    },
+    {
+      "id": "furniture-kit/floorcorner",
+      "name": "Floorcorner",
+      "file": "packs/furniture-kit/floorcorner.glb",
+      "size": 2524,
+      "thumb": "packs/furniture-kit/thumbs/floorcorner.webp"
+    },
+    {
+      "id": "furniture-kit/floorcornerround",
+      "name": "Floorcornerround",
+      "file": "packs/furniture-kit/floorcornerround.glb",
+      "size": 5168,
+      "thumb": "packs/furniture-kit/thumbs/floorcornerround.webp"
+    },
+    {
+      "id": "furniture-kit/floorfull",
+      "name": "Floorfull",
+      "file": "packs/furniture-kit/floorfull.glb",
+      "size": 2260,
+      "thumb": "packs/furniture-kit/thumbs/floorfull.webp"
+    },
+    {
+      "id": "furniture-kit/floorhalf",
+      "name": "Floorhalf",
+      "file": "packs/furniture-kit/floorhalf.glb",
+      "size": 2264,
+      "thumb": "packs/furniture-kit/thumbs/floorhalf.webp"
+    },
+    {
+      "id": "furniture-kit/hoodlarge",
+      "name": "Hoodlarge",
+      "file": "packs/furniture-kit/hoodlarge.glb",
+      "size": 4652,
+      "thumb": "packs/furniture-kit/thumbs/hoodlarge.webp"
+    },
+    {
+      "id": "furniture-kit/hoodmodern",
+      "name": "Hoodmodern",
+      "file": "packs/furniture-kit/hoodmodern.glb",
+      "size": 3968,
+      "thumb": "packs/furniture-kit/thumbs/hoodmodern.webp"
+    },
+    {
+      "id": "furniture-kit/kitchenbar",
+      "name": "Kitchenbar",
+      "file": "packs/furniture-kit/kitchenbar.glb",
+      "size": 6004,
+      "thumb": "packs/furniture-kit/thumbs/kitchenbar.webp"
+    },
+    {
+      "id": "furniture-kit/kitchenbarend",
+      "name": "Kitchenbarend",
+      "file": "packs/furniture-kit/kitchenbarend.glb",
+      "size": 11084,
+      "thumb": "packs/furniture-kit/thumbs/kitchenbarend.webp"
+    },
+    {
+      "id": "furniture-kit/kitchenblender",
+      "name": "Kitchenblender",
+      "file": "packs/furniture-kit/kitchenblender.glb",
+      "size": 18728,
+      "thumb": "packs/furniture-kit/thumbs/kitchenblender.webp"
+    },
+    {
+      "id": "furniture-kit/kitchencabinet",
+      "name": "Kitchencabinet",
+      "file": "packs/furniture-kit/kitchencabinet.glb",
+      "size": 10444,
+      "thumb": "packs/furniture-kit/thumbs/kitchencabinet.webp"
+    },
+    {
+      "id": "furniture-kit/kitchencabinetcornerinner",
+      "name": "Kitchencabinetcornerinner",
+      "file": "packs/furniture-kit/kitchencabinetcornerinner.glb",
+      "size": 5184,
+      "thumb": "packs/furniture-kit/thumbs/kitchencabinetcornerinner.webp"
+    },
+    {
+      "id": "furniture-kit/kitchencabinetcornerround",
+      "name": "Kitchencabinetcornerround",
+      "file": "packs/furniture-kit/kitchencabinetcornerround.glb",
+      "size": 13656,
+      "thumb": "packs/furniture-kit/thumbs/kitchencabinetcornerround.webp"
+    },
+    {
+      "id": "furniture-kit/kitchencabinetdrawer",
+      "name": "Kitchencabinetdrawer",
+      "file": "packs/furniture-kit/kitchencabinetdrawer.glb",
+      "size": 15384,
+      "thumb": "packs/furniture-kit/thumbs/kitchencabinetdrawer.webp"
+    },
+    {
+      "id": "furniture-kit/kitchencabinetupper",
+      "name": "Kitchencabinetupper",
+      "file": "packs/furniture-kit/kitchencabinetupper.glb",
+      "size": 8168,
+      "thumb": "packs/furniture-kit/thumbs/kitchencabinetupper.webp"
+    },
+    {
+      "id": "furniture-kit/kitchencabinetuppercorner",
+      "name": "Kitchencabinetuppercorner",
+      "file": "packs/furniture-kit/kitchencabinetuppercorner.glb",
+      "size": 13712,
+      "thumb": "packs/furniture-kit/thumbs/kitchencabinetuppercorner.webp"
+    },
+    {
+      "id": "furniture-kit/kitchencabinetupperdouble",
+      "name": "Kitchencabinetupperdouble",
+      "file": "packs/furniture-kit/kitchencabinetupperdouble.glb",
+      "size": 18184,
+      "thumb": "packs/furniture-kit/thumbs/kitchencabinetupperdouble.webp"
+    },
+    {
+      "id": "furniture-kit/kitchencabinetupperlow",
+      "name": "Kitchencabinetupperlow",
+      "file": "packs/furniture-kit/kitchencabinetupperlow.glb",
+      "size": 7216,
+      "thumb": "packs/furniture-kit/thumbs/kitchencabinetupperlow.webp"
+    },
+    {
+      "id": "furniture-kit/kitchencoffeemachine",
+      "name": "Kitchencoffeemachine",
+      "file": "packs/furniture-kit/kitchencoffeemachine.glb",
+      "size": 13332,
+      "thumb": "packs/furniture-kit/thumbs/kitchencoffeemachine.webp"
+    },
+    {
+      "id": "furniture-kit/kitchenfridge",
+      "name": "Kitchenfridge",
+      "file": "packs/furniture-kit/kitchenfridge.glb",
+      "size": 20116,
+      "thumb": "packs/furniture-kit/thumbs/kitchenfridge.webp"
+    },
+    {
+      "id": "furniture-kit/kitchenfridgebuiltin",
+      "name": "Kitchenfridgebuiltin",
+      "file": "packs/furniture-kit/kitchenfridgebuiltin.glb",
+      "size": 22616,
+      "thumb": "packs/furniture-kit/thumbs/kitchenfridgebuiltin.webp"
+    },
+    {
+      "id": "furniture-kit/kitchenfridgelarge",
+      "name": "Kitchenfridgelarge",
+      "file": "packs/furniture-kit/kitchenfridgelarge.glb",
+      "size": 30632,
+      "thumb": "packs/furniture-kit/thumbs/kitchenfridgelarge.webp"
+    },
+    {
+      "id": "furniture-kit/kitchenfridgesmall",
+      "name": "Kitchenfridgesmall",
+      "file": "packs/furniture-kit/kitchenfridgesmall.glb",
+      "size": 12988,
+      "thumb": "packs/furniture-kit/thumbs/kitchenfridgesmall.webp"
+    },
+    {
+      "id": "furniture-kit/kitchenmicrowave",
+      "name": "Kitchenmicrowave",
+      "file": "packs/furniture-kit/kitchenmicrowave.glb",
+      "size": 11248,
+      "thumb": "packs/furniture-kit/thumbs/kitchenmicrowave.webp"
+    },
+    {
+      "id": "furniture-kit/kitchensink",
+      "name": "Kitchensink",
+      "file": "packs/furniture-kit/kitchensink.glb",
+      "size": 23480,
+      "thumb": "packs/furniture-kit/thumbs/kitchensink.webp"
+    },
+    {
+      "id": "furniture-kit/kitchenstove",
+      "name": "Kitchenstove",
+      "file": "packs/furniture-kit/kitchenstove.glb",
+      "size": 54324,
+      "thumb": "packs/furniture-kit/thumbs/kitchenstove.webp"
+    },
+    {
+      "id": "furniture-kit/kitchenstoveelectric",
+      "name": "Kitchenstoveelectric",
+      "file": "packs/furniture-kit/kitchenstoveelectric.glb",
+      "size": 18604,
+      "thumb": "packs/furniture-kit/thumbs/kitchenstoveelectric.webp"
+    },
+    {
+      "id": "furniture-kit/lamproundfloor",
+      "name": "Lamproundfloor",
+      "file": "packs/furniture-kit/lamproundfloor.glb",
+      "size": 6600,
+      "thumb": "packs/furniture-kit/thumbs/lamproundfloor.webp"
+    },
+    {
+      "id": "furniture-kit/lamproundtable",
+      "name": "Lamproundtable",
+      "file": "packs/furniture-kit/lamproundtable.glb",
+      "size": 6604,
+      "thumb": "packs/furniture-kit/thumbs/lamproundtable.webp"
+    },
+    {
+      "id": "furniture-kit/lampsquareceiling",
+      "name": "Lampsquareceiling",
+      "file": "packs/furniture-kit/lampsquareceiling.glb",
+      "size": 5628,
+      "thumb": "packs/furniture-kit/thumbs/lampsquareceiling.webp"
+    },
+    {
+      "id": "furniture-kit/lampsquarefloor",
+      "name": "Lampsquarefloor",
+      "file": "packs/furniture-kit/lampsquarefloor.glb",
+      "size": 5624,
+      "thumb": "packs/furniture-kit/thumbs/lampsquarefloor.webp"
+    },
+    {
+      "id": "furniture-kit/lampsquaretable",
+      "name": "Lampsquaretable",
+      "file": "packs/furniture-kit/lampsquaretable.glb",
+      "size": 5624,
+      "thumb": "packs/furniture-kit/thumbs/lampsquaretable.webp"
+    },
+    {
+      "id": "furniture-kit/lampwall",
+      "name": "Lampwall",
+      "file": "packs/furniture-kit/lampwall.glb",
+      "size": 4828,
+      "thumb": "packs/furniture-kit/thumbs/lampwall.webp"
+    },
+    {
+      "id": "furniture-kit/laptop",
+      "name": "Laptop",
+      "file": "packs/furniture-kit/laptop.glb",
+      "size": 5540,
+      "thumb": "packs/furniture-kit/thumbs/laptop.webp"
+    },
+    {
+      "id": "furniture-kit/loungechair",
+      "name": "Loungechair",
+      "file": "packs/furniture-kit/loungechair.glb",
+      "size": 9648,
+      "thumb": "packs/furniture-kit/thumbs/loungechair.webp"
+    },
+    {
+      "id": "furniture-kit/loungechairrelax",
+      "name": "Loungechairrelax",
+      "file": "packs/furniture-kit/loungechairrelax.glb",
+      "size": 13904,
+      "thumb": "packs/furniture-kit/thumbs/loungechairrelax.webp"
+    },
+    {
+      "id": "furniture-kit/loungedesignchair",
+      "name": "Loungedesignchair",
+      "file": "packs/furniture-kit/loungedesignchair.glb",
+      "size": 9136,
+      "thumb": "packs/furniture-kit/thumbs/loungedesignchair.webp"
+    },
+    {
+      "id": "furniture-kit/loungedesignsofa",
+      "name": "Loungedesignsofa",
+      "file": "packs/furniture-kit/loungedesignsofa.glb",
+      "size": 9128,
+      "thumb": "packs/furniture-kit/thumbs/loungedesignsofa.webp"
+    },
+    {
+      "id": "furniture-kit/loungedesignsofacorner",
+      "name": "Loungedesignsofacorner",
+      "file": "packs/furniture-kit/loungedesignsofacorner.glb",
+      "size": 13744,
+      "thumb": "packs/furniture-kit/thumbs/loungedesignsofacorner.webp"
+    },
+    {
+      "id": "furniture-kit/loungesofa",
+      "name": "Loungesofa",
+      "file": "packs/furniture-kit/loungesofa.glb",
+      "size": 9644,
+      "thumb": "packs/furniture-kit/thumbs/loungesofa.webp"
+    },
+    {
+      "id": "furniture-kit/loungesofacorner",
+      "name": "Loungesofacorner",
+      "file": "packs/furniture-kit/loungesofacorner.glb",
+      "size": 13412,
+      "thumb": "packs/furniture-kit/thumbs/loungesofacorner.webp"
+    },
+    {
+      "id": "furniture-kit/loungesofalong",
+      "name": "Loungesofalong",
+      "file": "packs/furniture-kit/loungesofalong.glb",
+      "size": 13112,
+      "thumb": "packs/furniture-kit/thumbs/loungesofalong.webp"
+    },
+    {
+      "id": "furniture-kit/loungesofaottoman",
+      "name": "Loungesofaottoman",
+      "file": "packs/furniture-kit/loungesofaottoman.glb",
+      "size": 6960,
+      "thumb": "packs/furniture-kit/thumbs/loungesofaottoman.webp"
+    },
+    {
+      "id": "furniture-kit/paneling",
+      "name": "Paneling",
+      "file": "packs/furniture-kit/paneling.glb",
+      "size": 3960,
+      "thumb": "packs/furniture-kit/thumbs/paneling.webp"
+    },
+    {
+      "id": "furniture-kit/pillow",
+      "name": "Pillow",
+      "file": "packs/furniture-kit/pillow.glb",
+      "size": 5044,
+      "thumb": "packs/furniture-kit/thumbs/pillow.webp"
+    },
+    {
+      "id": "furniture-kit/pillowblue",
+      "name": "Pillowblue",
+      "file": "packs/furniture-kit/pillowblue.glb",
+      "size": 5056,
+      "thumb": "packs/furniture-kit/thumbs/pillowblue.webp"
+    },
+    {
+      "id": "furniture-kit/pillowbluelong",
+      "name": "Pillowbluelong",
+      "file": "packs/furniture-kit/pillowbluelong.glb",
+      "size": 5088,
+      "thumb": "packs/furniture-kit/thumbs/pillowbluelong.webp"
+    },
+    {
+      "id": "furniture-kit/pillowlong",
+      "name": "Pillowlong",
+      "file": "packs/furniture-kit/pillowlong.glb",
+      "size": 5072,
+      "thumb": "packs/furniture-kit/thumbs/pillowlong.webp"
+    },
+    {
+      "id": "furniture-kit/plantsmall1",
+      "name": "Plantsmall1",
+      "file": "packs/furniture-kit/plantsmall1.glb",
+      "size": 8224,
+      "thumb": "packs/furniture-kit/thumbs/plantsmall1.webp"
+    },
+    {
+      "id": "furniture-kit/plantsmall2",
+      "name": "Plantsmall2",
+      "file": "packs/furniture-kit/plantsmall2.glb",
+      "size": 12996,
+      "thumb": "packs/furniture-kit/thumbs/plantsmall2.webp"
+    },
+    {
+      "id": "furniture-kit/plantsmall3",
+      "name": "Plantsmall3",
+      "file": "packs/furniture-kit/plantsmall3.glb",
+      "size": 8424,
+      "thumb": "packs/furniture-kit/thumbs/plantsmall3.webp"
+    },
+    {
+      "id": "furniture-kit/pottedplant",
+      "name": "Pottedplant",
+      "file": "packs/furniture-kit/pottedplant.glb",
+      "size": 7576,
+      "thumb": "packs/furniture-kit/thumbs/pottedplant.webp"
+    },
+    {
+      "id": "furniture-kit/radio",
+      "name": "Radio",
+      "file": "packs/furniture-kit/radio.glb",
+      "size": 25020,
+      "thumb": "packs/furniture-kit/thumbs/radio.webp"
+    },
+    {
+      "id": "furniture-kit/rugdoormat",
+      "name": "Rugdoormat",
+      "file": "packs/furniture-kit/rugdoormat.glb",
+      "size": 13812,
+      "thumb": "packs/furniture-kit/thumbs/rugdoormat.webp"
+    },
+    {
+      "id": "furniture-kit/rugrectangle",
+      "name": "Rugrectangle",
+      "file": "packs/furniture-kit/rugrectangle.glb",
+      "size": 3188,
+      "thumb": "packs/furniture-kit/thumbs/rugrectangle.webp"
+    },
+    {
+      "id": "furniture-kit/ruground",
+      "name": "Ruground",
+      "file": "packs/furniture-kit/ruground.glb",
+      "size": 10164,
+      "thumb": "packs/furniture-kit/thumbs/ruground.webp"
+    },
+    {
+      "id": "furniture-kit/rugrounded",
+      "name": "Rugrounded",
+      "file": "packs/furniture-kit/rugrounded.glb",
+      "size": 10876,
+      "thumb": "packs/furniture-kit/thumbs/rugrounded.webp"
+    },
+    {
+      "id": "furniture-kit/rugsquare",
+      "name": "Rugsquare",
+      "file": "packs/furniture-kit/rugsquare.glb",
+      "size": 3180,
+      "thumb": "packs/furniture-kit/thumbs/rugsquare.webp"
+    },
+    {
+      "id": "furniture-kit/shower",
+      "name": "Shower",
+      "file": "packs/furniture-kit/shower.glb",
+      "size": 52020,
+      "thumb": "packs/furniture-kit/thumbs/shower.webp"
+    },
+    {
+      "id": "furniture-kit/showerround",
+      "name": "Showerround",
+      "file": "packs/furniture-kit/showerround.glb",
+      "size": 72048,
+      "thumb": "packs/furniture-kit/thumbs/showerround.webp"
+    },
+    {
+      "id": "furniture-kit/sidetable",
+      "name": "Sidetable",
+      "file": "packs/furniture-kit/sidetable.glb",
+      "size": 8800,
+      "thumb": "packs/furniture-kit/thumbs/sidetable.webp"
+    },
+    {
+      "id": "furniture-kit/sidetabledrawers",
+      "name": "Sidetabledrawers",
+      "file": "packs/furniture-kit/sidetabledrawers.glb",
+      "size": 19072,
+      "thumb": "packs/furniture-kit/thumbs/sidetabledrawers.webp"
+    },
+    {
+      "id": "furniture-kit/speaker",
+      "name": "Speaker",
+      "file": "packs/furniture-kit/speaker.glb",
+      "size": 15744,
+      "thumb": "packs/furniture-kit/thumbs/speaker.webp"
+    },
+    {
+      "id": "furniture-kit/speakersmall",
+      "name": "Speakersmall",
+      "file": "packs/furniture-kit/speakersmall.glb",
+      "size": 15244,
+      "thumb": "packs/furniture-kit/thumbs/speakersmall.webp"
+    },
+    {
+      "id": "furniture-kit/stairs",
+      "name": "Stairs",
+      "file": "packs/furniture-kit/stairs.glb",
+      "size": 21616,
+      "thumb": "packs/furniture-kit/thumbs/stairs.webp"
+    },
+    {
+      "id": "furniture-kit/stairscorner",
+      "name": "Stairscorner",
+      "file": "packs/furniture-kit/stairscorner.glb",
+      "size": 21576,
+      "thumb": "packs/furniture-kit/thumbs/stairscorner.webp"
+    },
+    {
+      "id": "furniture-kit/stairsopen",
+      "name": "Stairsopen",
+      "file": "packs/furniture-kit/stairsopen.glb",
+      "size": 39924,
+      "thumb": "packs/furniture-kit/thumbs/stairsopen.webp"
+    },
+    {
+      "id": "furniture-kit/stairsopensingle",
+      "name": "Stairsopensingle",
+      "file": "packs/furniture-kit/stairsopensingle.glb",
+      "size": 24600,
+      "thumb": "packs/furniture-kit/thumbs/stairsopensingle.webp"
+    },
+    {
+      "id": "furniture-kit/stoolbar",
+      "name": "Stoolbar",
+      "file": "packs/furniture-kit/stoolbar.glb",
+      "size": 11816,
+      "thumb": "packs/furniture-kit/thumbs/stoolbar.webp"
+    },
+    {
+      "id": "furniture-kit/stoolbarsquare",
+      "name": "Stoolbarsquare",
+      "file": "packs/furniture-kit/stoolbarsquare.glb",
+      "size": 9784,
+      "thumb": "packs/furniture-kit/thumbs/stoolbarsquare.webp"
+    },
+    {
+      "id": "furniture-kit/table",
+      "name": "Table",
+      "file": "packs/furniture-kit/table.glb",
+      "size": 8196,
+      "thumb": "packs/furniture-kit/thumbs/table.webp"
+    },
+    {
+      "id": "furniture-kit/tablecloth",
+      "name": "Tablecloth",
+      "file": "packs/furniture-kit/tablecloth.glb",
+      "size": 9920,
+      "thumb": "packs/furniture-kit/thumbs/tablecloth.webp"
+    },
+    {
+      "id": "furniture-kit/tablecoffee",
+      "name": "Tablecoffee",
+      "file": "packs/furniture-kit/tablecoffee.glb",
+      "size": 8256,
+      "thumb": "packs/furniture-kit/thumbs/tablecoffee.webp"
+    },
+    {
+      "id": "furniture-kit/tablecoffeeglass",
+      "name": "Tablecoffeeglass",
+      "file": "packs/furniture-kit/tablecoffeeglass.glb",
+      "size": 9428,
+      "thumb": "packs/furniture-kit/thumbs/tablecoffeeglass.webp"
+    },
+    {
+      "id": "furniture-kit/tablecoffeeglasssquare",
+      "name": "Tablecoffeeglasssquare",
+      "file": "packs/furniture-kit/tablecoffeeglasssquare.glb",
+      "size": 9448,
+      "thumb": "packs/furniture-kit/thumbs/tablecoffeeglasssquare.webp"
+    },
+    {
+      "id": "furniture-kit/tablecoffeesquare",
+      "name": "Tablecoffeesquare",
+      "file": "packs/furniture-kit/tablecoffeesquare.glb",
+      "size": 8276,
+      "thumb": "packs/furniture-kit/thumbs/tablecoffeesquare.webp"
+    },
+    {
+      "id": "furniture-kit/tablecross",
+      "name": "Tablecross",
+      "file": "packs/furniture-kit/tablecross.glb",
+      "size": 12140,
+      "thumb": "packs/furniture-kit/thumbs/tablecross.webp"
+    },
+    {
+      "id": "furniture-kit/tablecrosscloth",
+      "name": "Tablecrosscloth",
+      "file": "packs/furniture-kit/tablecrosscloth.glb",
+      "size": 13852,
+      "thumb": "packs/furniture-kit/thumbs/tablecrosscloth.webp"
+    },
+    {
+      "id": "furniture-kit/tableglass",
+      "name": "Tableglass",
+      "file": "packs/furniture-kit/tableglass.glb",
+      "size": 9848,
+      "thumb": "packs/furniture-kit/thumbs/tableglass.webp"
+    },
+    {
+      "id": "furniture-kit/tableround",
+      "name": "Tableround",
+      "file": "packs/furniture-kit/tableround.glb",
+      "size": 6444,
+      "thumb": "packs/furniture-kit/thumbs/tableround.webp"
+    },
+    {
+      "id": "furniture-kit/televisionantenna",
+      "name": "Televisionantenna",
+      "file": "packs/furniture-kit/televisionantenna.glb",
+      "size": 4500,
+      "thumb": "packs/furniture-kit/thumbs/televisionantenna.webp"
+    },
+    {
+      "id": "furniture-kit/televisionmodern",
+      "name": "Televisionmodern",
+      "file": "packs/furniture-kit/televisionmodern.glb",
+      "size": 6368,
+      "thumb": "packs/furniture-kit/thumbs/televisionmodern.webp"
+    },
+    {
+      "id": "furniture-kit/televisionvintage",
+      "name": "Televisionvintage",
+      "file": "packs/furniture-kit/televisionvintage.glb",
+      "size": 19392,
+      "thumb": "packs/furniture-kit/thumbs/televisionvintage.webp"
+    },
+    {
+      "id": "furniture-kit/toaster",
+      "name": "Toaster",
+      "file": "packs/furniture-kit/toaster.glb",
+      "size": 14924,
+      "thumb": "packs/furniture-kit/thumbs/toaster.webp"
+    },
+    {
+      "id": "furniture-kit/toilet",
+      "name": "Toilet",
+      "file": "packs/furniture-kit/toilet.glb",
+      "size": 18112,
+      "thumb": "packs/furniture-kit/thumbs/toilet.webp"
+    },
+    {
+      "id": "furniture-kit/toiletsquare",
+      "name": "Toiletsquare",
+      "file": "packs/furniture-kit/toiletsquare.glb",
+      "size": 17548,
+      "thumb": "packs/furniture-kit/thumbs/toiletsquare.webp"
+    },
+    {
+      "id": "furniture-kit/trashcan",
+      "name": "Trashcan",
+      "file": "packs/furniture-kit/trashcan.glb",
+      "size": 6452,
+      "thumb": "packs/furniture-kit/thumbs/trashcan.webp"
+    },
+    {
+      "id": "furniture-kit/wall",
+      "name": "Wall",
+      "file": "packs/furniture-kit/wall.glb",
+      "size": 3340,
+      "thumb": "packs/furniture-kit/thumbs/wall.webp"
+    },
+    {
+      "id": "furniture-kit/wallcorner",
+      "name": "Wallcorner",
+      "file": "packs/furniture-kit/wallcorner.glb",
+      "size": 4460,
+      "thumb": "packs/furniture-kit/thumbs/wallcorner.webp"
+    },
+    {
+      "id": "furniture-kit/wallcornerrond",
+      "name": "Wallcornerrond",
+      "file": "packs/furniture-kit/wallcornerrond.glb",
+      "size": 10448,
+      "thumb": "packs/furniture-kit/thumbs/wallcornerrond.webp"
+    },
+    {
+      "id": "furniture-kit/walldoorway",
+      "name": "Walldoorway",
+      "file": "packs/furniture-kit/walldoorway.glb",
+      "size": 6444,
+      "thumb": "packs/furniture-kit/thumbs/walldoorway.webp"
+    },
+    {
+      "id": "furniture-kit/walldoorwaywide",
+      "name": "Walldoorwaywide",
+      "file": "packs/furniture-kit/walldoorwaywide.glb",
+      "size": 6468,
+      "thumb": "packs/furniture-kit/thumbs/walldoorwaywide.webp"
+    },
+    {
+      "id": "furniture-kit/wallhalf",
+      "name": "Wallhalf",
+      "file": "packs/furniture-kit/wallhalf.glb",
+      "size": 3348,
+      "thumb": "packs/furniture-kit/thumbs/wallhalf.webp"
+    },
+    {
+      "id": "furniture-kit/wallwindow",
+      "name": "Wallwindow",
+      "file": "packs/furniture-kit/wallwindow.glb",
+      "size": 10744,
+      "thumb": "packs/furniture-kit/thumbs/wallwindow.webp"
+    },
+    {
+      "id": "furniture-kit/wallwindowslide",
+      "name": "Wallwindowslide",
+      "file": "packs/furniture-kit/wallwindowslide.glb",
+      "size": 14564,
+      "thumb": "packs/furniture-kit/thumbs/wallwindowslide.webp"
+    },
+    {
+      "id": "furniture-kit/washer",
+      "name": "Washer",
+      "file": "packs/furniture-kit/washer.glb",
+      "size": 48104,
+      "thumb": "packs/furniture-kit/thumbs/washer.webp"
+    },
+    {
+      "id": "furniture-kit/washerdryerstacked",
+      "name": "Washerdryerstacked",
+      "file": "packs/furniture-kit/washerdryerstacked.glb",
+      "size": 64060,
+      "thumb": "packs/furniture-kit/thumbs/washerdryerstacked.webp"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "source": "https://polyhaven.com/a/ArmChair_01",
+  "api": "https://api.polyhaven.com/files/ArmChair_01",
+  "license": "CC0-1.0",
+  "author": "Kirill Sannikov",
+  "files": [
+    {
+      "path": "ArmChair_01_1k.fbx",
+      "bytes": 251612,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/1k/ArmChair_01/ArmChair_01_1k.fbx",
+      "md5": "6a541a4662f355a596bb570ecb18219c"
+    },
+    {
+      "path": "textures/Armchair_01_diff_1k.jpg",
+      "bytes": 184246,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_diff_1k.jpg",
+      "md5": "9166f2c24f2114a5fa5513950ed9b9ae"
+    },
+    {
+      "path": "textures/Armchair_01_metallic_1k.exr",
+      "bytes": 4784,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/ArmChair_01/Armchair_01_metallic_1k.exr",
+      "md5": "789f74056f576358c07bdc49453778b5"
+    },
+    {
+      "path": "textures/Armchair_01_nor_gl_1k.exr",
+      "bytes": 2069578,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/ArmChair_01/Armchair_01_nor_gl_1k.exr",
+      "md5": "e15277a021ec654e34f2bb1a0011ec38"
+    },
+    {
+      "path": "textures/Armchair_01_roughness_1k.jpg",
+      "bytes": 100070,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_roughness_1k.jpg",
+      "md5": "fd2afddb870a6c575146b916cbd61bed"
+    }
+  ]
+}

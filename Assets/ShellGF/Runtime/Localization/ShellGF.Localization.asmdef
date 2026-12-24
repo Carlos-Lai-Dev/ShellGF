@@ -1,0 +1,6 @@
+{
+  "name": "ShellGF.Localization",
+  "rootNamespace": "ShellGF.Runtime.Localization",
+  "references": ["ShellGF.Runtime", "UniTask"],
+  "autoReferenced": true
+}

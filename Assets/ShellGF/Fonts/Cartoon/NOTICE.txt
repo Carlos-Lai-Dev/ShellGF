@@ -1,0 +1,20 @@
+ShellGF Cartoon CJK Regular is a modified font licensed under the SIL Open Font License 1.1.
+
+This derivative physically merges selected glyph outlines and character mappings from:
+- ZCOOL KuaiLe: Chinese and Latin primary glyphs.
+- Yomogi: Japanese and additional glyphs.
+- Gamja Flower: Korean and additional glyphs.
+- Noto Sans CJK SC Regular: remaining CJK glyphs and symbols.
+- Liberation Sans: five additional Latin/phonetic symbols.
+
+Changes: glyph selection by codepoint, em normalization, component decomposition,
+CFF-to-quadratic conversion, Japanese/Korean stroke weight adjustment, unified metrics
+and new family/PostScript names. No claim of original glyph authorship is made.
+Original copyright notices are retained in the font name table, OFL.txt and Licenses.
+All original font and copyright license notices must accompany redistribution.
+
+Upstream sources:
+https://github.com/google/fonts/tree/main/ofl/zcoolkuaile
+https://github.com/google/fonts/tree/main/ofl/yomogi
+https://github.com/google/fonts/tree/main/ofl/gamjaflower
+https://github.com/notofonts/noto-cjk

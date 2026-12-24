@@ -1,0 +1,14 @@
+ShellGF Pixel CJK Regular is a modified font licensed under the SIL Open Font License 1.1.
+
+This derivative physically merges Fusion Pixel 12px proportional zh-Hans
+(2026.10.25) with selected additional BMP glyphs from GNU Unifont (18.0.01).
+Changes: one glyph choice per codepoint, em normalization, component decomposition,
+CFF-to-quadratic conversion, unified metrics and new family/PostScript names.
+No claim of original glyph authorship is made.
+
+Original copyright notices are retained in the font name table and Licenses.
+Unifont is used under its OFL option. All original font and copyright license
+notices must accompany redistribution.
+
+https://github.com/TakWolf/fusion-pixel-font/releases/tag/2026.10.25
+https://unifoundry.com/unifont/index.html

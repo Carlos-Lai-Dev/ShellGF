@@ -1,0 +1,351 @@
+{
+  "total": 31,
+  "converted": 30,
+  "alreadyLit": [
+    "Assets/DuskHousePSX/Textures/psx_house_floor_tiles_01.mat"
+  ],
+  "backup": "outputs/MaterialBackups/DuskHousePSX-URPLit-20261111-125151",
+  "changed": [
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_bottle_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_bottle_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_cabinet_paint_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_cabinet_paint_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_calendar_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_calendar_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_ceiling_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_ceiling_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_clock_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_clock_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_dark_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_dark_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_day_sky_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_day_sky_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_EMISSION",
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_decal_cracks_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_decal_cracks_01.png",
+      "alphaClip": 1.0,
+      "cull": 0.0,
+      "queue": 2450,
+      "keywords": [
+        "_ALPHATEST_ON",
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_decal_dirt_edge_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_decal_dirt_edge_01.png",
+      "alphaClip": 1.0,
+      "cull": 0.0,
+      "queue": 2450,
+      "keywords": [
+        "_ALPHATEST_ON",
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_decal_dirt_patch_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_decal_dirt_patch_01.png",
+      "alphaClip": 1.0,
+      "cull": 0.0,
+      "queue": 2450,
+      "keywords": [
+        "_ALPHATEST_ON",
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_decal_footprints_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_decal_footprints_01.png",
+      "alphaClip": 1.0,
+      "cull": 0.0,
+      "queue": 2450,
+      "keywords": [
+        "_ALPHATEST_ON",
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_decal_leak_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_decal_leak_01.png",
+      "alphaClip": 1.0,
+      "cull": 0.0,
+      "queue": 2450,
+      "keywords": [
+        "_ALPHATEST_ON",
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_decal_mold_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_decal_mold_01.png",
+      "alphaClip": 1.0,
+      "cull": 0.0,
+      "queue": 2450,
+      "keywords": [
+        "_ALPHATEST_ON",
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_f_facade_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_f_facade_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_f_glass_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_f_glass_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_f_wood_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_f_wood_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_fridge_enamel_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_fridge_enamel_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_kitchen_tiles_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_kitchen_tiles_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_lamp_glass_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_lamp_glass_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_EMISSION",
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_litter_paper_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_litter_paper_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_mug_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_mug_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_newspaper_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_newspaper_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_old_wood_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_old_wood_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_shards_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_shards_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_steel_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_steel_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_stove_enamel_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_stove_enamel_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_tin_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_tin_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_wallpaper_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_wallpaper_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_wallpaper_02_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_wallpaper_02_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    },
+    {
+      "path": "Assets/DuskHousePSX/Textures/psx_house_window_glass_01.mat",
+      "texture": "Assets/DuskHousePSX/Textures/psx_house_window_glass_01.png",
+      "alphaClip": 0.0,
+      "cull": 2.0,
+      "queue": 2000,
+      "keywords": [
+        "_ENVIRONMENTREFLECTIONS_OFF",
+        "_SPECULARHIGHLIGHTS_OFF"
+      ]
+    }
+  ],
+  "scene": "Assets/PSXDIY/Demo/Psx_PBR.unity",
+  "sceneDirty": true,
+  "playing": false
+}

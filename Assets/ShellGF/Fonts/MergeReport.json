@@ -1,0 +1,225 @@
+{
+  "method": "Physical outline merge into standalone TrueType files. No runtime fallback fonts.",
+  "inputs": [
+    {
+      "name": "cartoon-cn.ttf",
+      "sha256": "812a6fc1fe54b6d73a419245c32dfeba8aa33104d5be90d1cf6af082007cb71d"
+    },
+    {
+      "name": "cartoon-jp.ttf",
+      "sha256": "ec280f473a03187292905618f24fdb08a6dcbf8620b52637e3b589fe745259b9"
+    },
+    {
+      "name": "cartoon-kr.ttf",
+      "sha256": "ece32819ed58536355a49a095b0cdfdd3b8ef9081c5ed9ca1cef8f5d999ae1ac"
+    },
+    {
+      "name": "cartoon-cjk.otf",
+      "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+    },
+    {
+      "name": "latin.ttf",
+      "sha256": "e5b0af421ea2bfbc1ac8d251d647268087ae82786234c57f757d1f0b90fa8b49"
+    },
+    {
+      "name": "pixel.ttf",
+      "sha256": "58a0ac8784bfb0ed70b788a9cf815d00fcad9daa9e0517b8d1c244b4f912e3d6"
+    },
+    {
+      "name": "pixel-bmp.otf",
+      "sha256": "88d0a14d4aa9a96419720b39ba5da921a59560d76d4ec7d523acc06ed85cd3c2"
+    }
+  ],
+  "fonts": [
+    {
+      "style": "Cartoon",
+      "file": "Assets/ShellGF/Fonts/Cartoon/CartoonCJK.ttf",
+      "codepoints": 40487,
+      "glyphs": 40469,
+      "bytes": 19671152,
+      "sha256": "e2e0757c5a7e3085b16f3fc27d6d5ce290b6e755e2cd01c198de01829845a91a",
+      "source_selection": {
+        "cartoon-cn.ttf": 7051,
+        "cartoon-jp.ttf": 3951,
+        "cartoon-kr.ttf": 11433,
+        "cartoon-cjk.otf": 18047,
+        "latin.ttf": 5
+      },
+      "checks": [
+        {
+          "repertoire": "en-ASCII",
+          "required": 95,
+          "missing": []
+        },
+        {
+          "repertoire": "zh-GB2312",
+          "required": 7540,
+          "missing": []
+        },
+        {
+          "repertoire": "ja-ShiftJIS",
+          "required": 7044,
+          "missing": []
+        },
+        {
+          "repertoire": "ko-KSX1001-and-modern-Hangul",
+          "required": 17142,
+          "missing": []
+        }
+      ],
+      "optional_unavailable_codepoints": [
+        "U+3040",
+        "U+3097",
+        "U+3098",
+        "U+3100",
+        "U+3101",
+        "U+3102",
+        "U+3103",
+        "U+3104",
+        "U+3130",
+        "U+318F",
+        "U+31BC",
+        "U+31BD",
+        "U+31BE",
+        "U+31BF",
+        "U+31E4",
+        "U+31E5",
+        "U+31E6",
+        "U+31E7",
+        "U+31E8",
+        "U+31E9",
+        "U+31EA",
+        "U+31EB",
+        "U+31EC",
+        "U+31ED",
+        "U+31EE",
+        "U+31EF",
+        "U+4DB6",
+        "U+4DB7",
+        "U+4DB8",
+        "U+4DB9",
+        "U+4DBA",
+        "U+4DBB",
+        "U+4DBC",
+        "U+4DBD",
+        "U+4DBE",
+        "U+4DBF",
+        "U+4DC0",
+        "U+4DC1",
+        "U+4DC2",
+        "U+4DC3",
+        "U+4DC4",
+        "U+4DC5",
+        "U+4DC6",
+        "U+4DC7",
+        "U+4DC8",
+        "U+4DC9",
+        "U+4DCA",
+        "U+4DCB",
+        "U+4DCC",
+        "U+4DCD",
+        "U+4DCE",
+        "U+4DCF",
+        "U+4DD0",
+        "U+4DD1",
+        "U+4DD2",
+        "U+4DD3",
+        "U+4DD4",
+        "U+4DD5",
+        "U+4DD6",
+        "U+4DD7",
+        "U+4DD8",
+        "U+4DD9",
+        "U+4DDA",
+        "U+4DDB",
+        "U+4DDC",
+        "U+4DDD",
+        "U+4DDE",
+        "U+4DDF",
+        "U+4DE0",
+        "U+4DE1",
+        "U+4DE2",
+        "U+4DE3",
+        "U+4DE4",
+        "U+4DE5",
+        "U+4DE6",
+        "U+4DE7",
+        "U+4DE8",
+        "U+4DE9",
+        "U+4DEA",
+        "U+4DEB",
+        "U+4DEC",
+        "U+4DED",
+        "U+4DEE",
+        "U+4DEF",
+        "U+4DF0",
+        "U+4DF1",
+        "U+4DF2",
+        "U+4DF3",
+        "U+4DF4",
+        "U+4DF5",
+        "U+4DF6",
+        "U+4DF7",
+        "U+4DF8",
+        "U+4DF9",
+        "U+4DFA",
+        "U+4DFB",
+        "U+4DFC",
+        "U+4DFD",
+        "U+4DFE",
+        "U+4DFF",
+        "U+9FF0",
+        "U+9FF1",
+        "U+9FF2",
+        "U+9FF3",
+        "U+9FF4",
+        "U+9FF5",
+        "U+9FF6",
+        "U+9FF7",
+        "U+9FF8",
+        "U+9FF9",
+        "U+9FFA",
+        "U+9FFB",
+        "U+9FFC",
+        "U+9FFD",
+        "U+9FFE",
+        "U+9FFF"
+      ]
+    },
+    {
+      "style": "Pixel",
+      "file": "Assets/ShellGF/Fonts/Pixel/PixelCJK.ttf",
+      "codepoints": 44852,
+      "glyphs": 44284,
+      "bytes": 8901184,
+      "sha256": "b48f64e9e8fe2753ddf3cf5bb4326a3b7431def1df76c817a4c8520edb4cdf84",
+      "source_selection": {
+        "pixel.ttf": 38130,
+        "pixel-bmp.otf": 6722
+      },
+      "checks": [
+        {
+          "repertoire": "en-ASCII",
+          "required": 95,
+          "missing": []
+        },
+        {
+          "repertoire": "zh-GB2312",
+          "required": 7540,
+          "missing": []
+        },
+        {
+          "repertoire": "ja-ShiftJIS",
+          "required": 7044,
+          "missing": []
+        },
+        {
+          "repertoire": "ko-KSX1001-and-modern-Hangul",
+          "required": 17142,
+          "missing": []
+        }
+      ],
+      "optional_unavailable_codepoints": []
+    }
+  ]
+}

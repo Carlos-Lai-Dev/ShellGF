@@ -1,0 +1,6 @@
+{
+  "name": "ShellGF.Audio",
+  "rootNamespace": "ShellGF.Runtime.Audio",
+  "references": ["ShellGF.Runtime", "ShellGF.Resources", "UniTask", "Unity.Addressables"],
+  "autoReferenced": true
+}

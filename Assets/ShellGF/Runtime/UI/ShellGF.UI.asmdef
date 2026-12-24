@@ -1,0 +1,6 @@
+{
+  "name": "ShellGF.UI",
+  "rootNamespace": "ShellGF.Runtime.UI",
+  "references": ["ShellGF.Runtime", "ShellGF.Resources", "UniTask", "UnityEngine.UI", "Unity.Addressables"],
+  "autoReferenced": true
+}

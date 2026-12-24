@@ -1,0 +1,6 @@
+{
+  "name": "ShellGF.Game",
+  "rootNamespace": "ShellGF.Game",
+  "references": ["ShellGF.Runtime", "ShellGF.Resources", "ShellGF.Configuration", "ShellGF.Audio", "ShellGF.UI", "ShellGF.Scenes", "ShellGF.Pooling", "ShellGF.Localization", "ShellGF.Saving", "UniTask", "UnityEngine.UI", "Unity.TextMeshPro"],
+  "autoReferenced": true
+}

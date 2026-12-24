@@ -1,0 +1,7 @@
+{
+  "name": "ShellGF.Tests.Support",
+  "rootNamespace": "ShellGF.Tests.Support",
+  "references": ["ShellGF.UI", "ShellGF.Runtime", "UniTask"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

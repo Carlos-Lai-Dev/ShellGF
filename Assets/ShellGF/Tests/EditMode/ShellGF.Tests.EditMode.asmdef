@@ -1,0 +1,10 @@
+{
+  "name": "ShellGF.Tests.EditMode",
+  "rootNamespace": "ShellGF.Tests.EditMode",
+  "references": ["ShellGF.Runtime", "ShellGF.Resources", "ShellGF.Configuration", "ShellGF.Audio", "ShellGF.Pooling", "ShellGF.Scenes", "ShellGF.UI", "ShellGF.Editor", "ShellGF.Tests.Support", "ShellGF.Saving", "ShellGF.Game", "ShellGF.Localization", "UniTask", "UnityEngine.UI", "Unity.TextMeshPro", "Unity.Addressables", "Unity.ResourceManager"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "DOTween.dll", "Newtonsoft.Json.dll"],
+  "autoReferenced": false
+}

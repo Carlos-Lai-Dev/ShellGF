@@ -1,0 +1,180 @@
+{
+    "entries": [
+        {
+            "key": "MenuBrand",
+            "text": "S H E L L G F  /  主菜单"
+        },
+        {
+            "key": "GameTitle",
+            "text": "ShellGF"
+        },
+        {
+            "key": "MenuSubtitle",
+            "text": "新的冒险，从这里开始。"
+        },
+        {
+            "key": "StartGame",
+            "text": "开始游戏"
+        },
+        {
+            "key": "Settings",
+            "text": "设置"
+        },
+        {
+            "key": "QuitGame",
+            "text": "退出游戏"
+        },
+        {
+            "key": "MenuFooter",
+            "text": "准备好了，就出发吧。"
+        },
+        {
+            "key": "NextStop",
+            "text": "下一站"
+        },
+        {
+            "key": "UnknownJourney",
+            "text": "未知的旅程"
+        },
+        {
+            "key": "MenuCardFooter",
+            "text": "菜单  /  01"
+        },
+        {
+            "key": "GameChapter",
+            "text": "游戏  /  02"
+        },
+        {
+            "key": "GameplayTitle",
+            "text": "游戏场景"
+        },
+        {
+            "key": "GameplayDescription",
+            "text": "这里留给接下来的游戏内容。"
+        },
+        {
+            "key": "ReturnToMenu",
+            "text": "返回菜单"
+        },
+        {
+            "key": "MasterVolume",
+            "text": "主音量"
+        },
+        {
+            "key": "MusicVolume",
+            "text": "音乐音量"
+        },
+        {
+            "key": "SoundVolume",
+            "text": "音效音量"
+        },
+        {
+            "key": "SettingsHint",
+            "text": "修改立即生效，返回时自动保存。"
+        },
+        {
+            "key": "Back",
+            "text": "返回"
+        },
+        {
+            "key": "MuteMusic",
+            "text": "禁用 BGM"
+        },
+        {
+            "key": "MuteSounds",
+            "text": "禁用音效"
+        },
+        {
+            "key": "FullScreen",
+            "text": "全屏模式"
+        },
+        {
+            "key": "Resolution",
+            "text": "分辨率"
+        },
+        {
+            "key": "SaveFailed",
+            "text": "保存失败，请检查文件权限后重试。"
+        },
+        {
+            "key": "Language",
+            "text": "语言"
+        },
+        {
+            "key": "LanguageHint",
+            "text": "选择语言后立即生效，返回时保存。"
+        },
+        {
+            "key": "LanguageChinese",
+            "text": "简体中文"
+        },
+        {
+            "key": "LanguageEnglish",
+            "text": "English"
+        },
+        {
+            "key": "LanguageJapanese",
+            "text": "日本語"
+        },
+        {
+            "key": "LanguageKorean",
+            "text": "한국어"
+        },
+        {
+            "key": "LanguageChanged",
+            "text": "已切换为 {0}，返回时保存。"
+        },
+        {
+            "key": "LanguageWindowTitle",
+            "text": "语言设置"
+        },
+        {
+            "key": "NoticeSaved",
+            "text": "保存成功"
+        },
+        {
+            "key": "NoticeConfirmTitle",
+            "text": "请确认"
+        },
+        {
+            "key": "NoticeConfirm",
+            "text": "确定"
+        },
+        {
+            "key": "NoticeCancel",
+            "text": "取消"
+        },
+        {
+            "key": "NoticeQuit",
+            "text": "确定退出游戏？"
+        },
+        {
+            "key": "NoticeReturnMenu",
+            "text": "返回主菜单？"
+        },
+        {
+            "key": "NoticeRestart",
+            "text": "重新开始？当前进度将重置。"
+        },
+        {
+            "key": "Pause",
+            "text": "暂停"
+        },
+        {
+            "key": "Paused",
+            "text": "游戏已暂停"
+        },
+        {
+            "key": "Resume",
+            "text": "继续游戏"
+        },
+        {
+            "key": "MainMenu",
+            "text": "返回主界面"
+        },
+        {
+            "key": "LoadingFailed",
+            "text": "加载失败，请稍后重试。"
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ShellGF.Saving",
+  "rootNamespace": "ShellGF.Runtime.Saving",
+  "references": ["ShellGF.Runtime", "UniTask"],
+  "autoReferenced": true
+}

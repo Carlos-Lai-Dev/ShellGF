@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/ShellGF/Game/Scenes/MenuScene.unity
+    guid: 0ba2f9fc76070cd4eada235564ff2cc6
+  - enabled: 0
+    path: Assets/Scenes/GameScene.unity
+    guid: e10c3502642902c41bd0011cd192c358
+  - enabled: 1
+    path: Assets/ShellGF/Game/Scenes/Psx_PBR.unity
+    guid: ae01d90923165ef40ab404bf219b2104
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 3dae15ac33b12274a9dfa3eb496e153d,
+      type: 2}

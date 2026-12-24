@@ -1,0 +1,568 @@
+{
+  "source": "https://github.com/Hidencod/tge-assets",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "files": [
+    {
+      "file": "packs/furniture-kit/bathroomcabinetdrawer.glb",
+      "bytes": 34744
+    },
+    {
+      "file": "packs/furniture-kit/bathroommirror.glb",
+      "bytes": 6792
+    },
+    {
+      "file": "packs/furniture-kit/bathroomcabinet.glb",
+      "bytes": 7216
+    },
+    {
+      "file": "packs/furniture-kit/bathroomsink.glb",
+      "bytes": 22536
+    },
+    {
+      "file": "packs/furniture-kit/bathroomsinksquare.glb",
+      "bytes": 15108
+    },
+    {
+      "file": "packs/furniture-kit/bathtub.glb",
+      "bytes": 35500
+    },
+    {
+      "file": "packs/furniture-kit/bear.glb",
+      "bytes": 11884
+    },
+    {
+      "file": "packs/furniture-kit/bedbunk.glb",
+      "bytes": 40784
+    },
+    {
+      "file": "packs/furniture-kit/bedsingle.glb",
+      "bytes": 18636
+    },
+    {
+      "file": "packs/furniture-kit/beddouble.glb",
+      "bytes": 23368
+    },
+    {
+      "file": "packs/furniture-kit/bench.glb",
+      "bytes": 10756
+    },
+    {
+      "file": "packs/furniture-kit/benchcushion.glb",
+      "bytes": 12500
+    },
+    {
+      "file": "packs/furniture-kit/benchcushionlow.glb",
+      "bytes": 10268
+    },
+    {
+      "file": "packs/furniture-kit/bookcaseclosed.glb",
+      "bytes": 23132
+    },
+    {
+      "file": "packs/furniture-kit/bookcasecloseddoors.glb",
+      "bytes": 22644
+    },
+    {
+      "file": "packs/furniture-kit/bookcaseopen.glb",
+      "bytes": 18020
+    },
+    {
+      "file": "packs/furniture-kit/bookcaseclosedwide.glb",
+      "bytes": 23140
+    },
+    {
+      "file": "packs/furniture-kit/bookcaseopenlow.glb",
+      "bytes": 11520
+    },
+    {
+      "file": "packs/furniture-kit/books.glb",
+      "bytes": 6864
+    },
+    {
+      "file": "packs/furniture-kit/cabinetbeddrawer.glb",
+      "bytes": 16088
+    },
+    {
+      "file": "packs/furniture-kit/cabinetbed.glb",
+      "bytes": 7496
+    },
+    {
+      "file": "packs/furniture-kit/cabinetbeddrawertable.glb",
+      "bytes": 12200
+    },
+    {
+      "file": "packs/furniture-kit/cabinettelevision.glb",
+      "bytes": 10524
+    },
+    {
+      "file": "packs/furniture-kit/cabinettelevisiondoors.glb",
+      "bytes": 16876
+    },
+    {
+      "file": "packs/furniture-kit/cardboardboxclosed.glb",
+      "bytes": 5400
+    },
+    {
+      "file": "packs/furniture-kit/ceilingfan.glb",
+      "bytes": 15284
+    },
+    {
+      "file": "packs/furniture-kit/cardboardboxopen.glb",
+      "bytes": 5404
+    },
+    {
+      "file": "packs/furniture-kit/chaircushion.glb",
+      "bytes": 12588
+    },
+    {
+      "file": "packs/furniture-kit/chair.glb",
+      "bytes": 10756
+    },
+    {
+      "file": "packs/furniture-kit/chairmoderncushion.glb",
+      "bytes": 7376
+    },
+    {
+      "file": "packs/furniture-kit/chairdesk.glb",
+      "bytes": 39016
+    },
+    {
+      "file": "packs/furniture-kit/chairmodernframecushion.glb",
+      "bytes": 18592
+    },
+    {
+      "file": "packs/furniture-kit/chairrounded.glb",
+      "bytes": 17156
+    },
+    {
+      "file": "packs/furniture-kit/coatrack.glb",
+      "bytes": 9948
+    },
+    {
+      "file": "packs/furniture-kit/coatrackstanding.glb",
+      "bytes": 13288
+    },
+    {
+      "file": "packs/furniture-kit/computerkeyboard.glb",
+      "bytes": 3476
+    },
+    {
+      "file": "packs/furniture-kit/computermouse.glb",
+      "bytes": 5868
+    },
+    {
+      "file": "packs/furniture-kit/computerscreen.glb",
+      "bytes": 6404
+    },
+    {
+      "file": "packs/furniture-kit/desk.glb",
+      "bytes": 15048
+    },
+    {
+      "file": "packs/furniture-kit/deskcorner.glb",
+      "bytes": 17984
+    },
+    {
+      "file": "packs/furniture-kit/doorway.glb",
+      "bytes": 14532
+    },
+    {
+      "file": "packs/furniture-kit/doorwayfront.glb",
+      "bytes": 13016
+    },
+    {
+      "file": "packs/furniture-kit/doorwayopen.glb",
+      "bytes": 3256
+    },
+    {
+      "file": "packs/furniture-kit/dryer.glb",
+      "bytes": 17760
+    },
+    {
+      "file": "packs/furniture-kit/floorcorner.glb",
+      "bytes": 2524
+    },
+    {
+      "file": "packs/furniture-kit/floorcornerround.glb",
+      "bytes": 5168
+    },
+    {
+      "file": "packs/furniture-kit/floorfull.glb",
+      "bytes": 2260
+    },
+    {
+      "file": "packs/furniture-kit/floorhalf.glb",
+      "bytes": 2264
+    },
+    {
+      "file": "packs/furniture-kit/hoodlarge.glb",
+      "bytes": 4652
+    },
+    {
+      "file": "packs/furniture-kit/hoodmodern.glb",
+      "bytes": 3968
+    },
+    {
+      "file": "packs/furniture-kit/kitchenbar.glb",
+      "bytes": 6004
+    },
+    {
+      "file": "packs/furniture-kit/kitchenbarend.glb",
+      "bytes": 11084
+    },
+    {
+      "file": "packs/furniture-kit/kitchenblender.glb",
+      "bytes": 18728
+    },
+    {
+      "file": "packs/furniture-kit/kitchencabinet.glb",
+      "bytes": 10444
+    },
+    {
+      "file": "packs/furniture-kit/kitchencabinetcornerinner.glb",
+      "bytes": 5184
+    },
+    {
+      "file": "packs/furniture-kit/kitchencabinetcornerround.glb",
+      "bytes": 13656
+    },
+    {
+      "file": "packs/furniture-kit/kitchencabinetdrawer.glb",
+      "bytes": 15384
+    },
+    {
+      "file": "packs/furniture-kit/kitchencabinetupper.glb",
+      "bytes": 8168
+    },
+    {
+      "file": "packs/furniture-kit/kitchencabinetuppercorner.glb",
+      "bytes": 13712
+    },
+    {
+      "file": "packs/furniture-kit/kitchencabinetupperdouble.glb",
+      "bytes": 18184
+    },
+    {
+      "file": "packs/furniture-kit/kitchencoffeemachine.glb",
+      "bytes": 13332
+    },
+    {
+      "file": "packs/furniture-kit/kitchencabinetupperlow.glb",
+      "bytes": 7216
+    },
+    {
+      "file": "packs/furniture-kit/kitchenfridge.glb",
+      "bytes": 20116
+    },
+    {
+      "file": "packs/furniture-kit/kitchenfridgebuiltin.glb",
+      "bytes": 22616
+    },
+    {
+      "file": "packs/furniture-kit/kitchenfridgelarge.glb",
+      "bytes": 30632
+    },
+    {
+      "file": "packs/furniture-kit/kitchenfridgesmall.glb",
+      "bytes": 12988
+    },
+    {
+      "file": "packs/furniture-kit/kitchenmicrowave.glb",
+      "bytes": 11248
+    },
+    {
+      "file": "packs/furniture-kit/kitchenstove.glb",
+      "bytes": 54324
+    },
+    {
+      "file": "packs/furniture-kit/kitchensink.glb",
+      "bytes": 23480
+    },
+    {
+      "file": "packs/furniture-kit/lamproundfloor.glb",
+      "bytes": 6600
+    },
+    {
+      "file": "packs/furniture-kit/kitchenstoveelectric.glb",
+      "bytes": 18604
+    },
+    {
+      "file": "packs/furniture-kit/lamproundtable.glb",
+      "bytes": 6604
+    },
+    {
+      "file": "packs/furniture-kit/lampsquareceiling.glb",
+      "bytes": 5628
+    },
+    {
+      "file": "packs/furniture-kit/lampsquarefloor.glb",
+      "bytes": 5624
+    },
+    {
+      "file": "packs/furniture-kit/lampsquaretable.glb",
+      "bytes": 5624
+    },
+    {
+      "file": "packs/furniture-kit/laptop.glb",
+      "bytes": 5540
+    },
+    {
+      "file": "packs/furniture-kit/lampwall.glb",
+      "bytes": 4828
+    },
+    {
+      "file": "packs/furniture-kit/loungechair.glb",
+      "bytes": 9648
+    },
+    {
+      "file": "packs/furniture-kit/loungechairrelax.glb",
+      "bytes": 13904
+    },
+    {
+      "file": "packs/furniture-kit/loungedesignchair.glb",
+      "bytes": 9136
+    },
+    {
+      "file": "packs/furniture-kit/loungedesignsofa.glb",
+      "bytes": 9128
+    },
+    {
+      "file": "packs/furniture-kit/loungedesignsofacorner.glb",
+      "bytes": 13744
+    },
+    {
+      "file": "packs/furniture-kit/loungesofa.glb",
+      "bytes": 9644
+    },
+    {
+      "file": "packs/furniture-kit/loungesofacorner.glb",
+      "bytes": 13412
+    },
+    {
+      "file": "packs/furniture-kit/loungesofaottoman.glb",
+      "bytes": 6960
+    },
+    {
+      "file": "packs/furniture-kit/loungesofalong.glb",
+      "bytes": 13112
+    },
+    {
+      "file": "packs/furniture-kit/paneling.glb",
+      "bytes": 3960
+    },
+    {
+      "file": "packs/furniture-kit/pillowblue.glb",
+      "bytes": 5056
+    },
+    {
+      "file": "packs/furniture-kit/pillow.glb",
+      "bytes": 5044
+    },
+    {
+      "file": "packs/furniture-kit/pillowbluelong.glb",
+      "bytes": 5088
+    },
+    {
+      "file": "packs/furniture-kit/pillowlong.glb",
+      "bytes": 5072
+    },
+    {
+      "file": "packs/furniture-kit/plantsmall1.glb",
+      "bytes": 8224
+    },
+    {
+      "file": "packs/furniture-kit/plantsmall2.glb",
+      "bytes": 12996
+    },
+    {
+      "file": "packs/furniture-kit/pottedplant.glb",
+      "bytes": 7576
+    },
+    {
+      "file": "packs/furniture-kit/plantsmall3.glb",
+      "bytes": 8424
+    },
+    {
+      "file": "packs/furniture-kit/rugdoormat.glb",
+      "bytes": 13812
+    },
+    {
+      "file": "packs/furniture-kit/rugrectangle.glb",
+      "bytes": 3188
+    },
+    {
+      "file": "packs/furniture-kit/ruground.glb",
+      "bytes": 10164
+    },
+    {
+      "file": "packs/furniture-kit/radio.glb",
+      "bytes": 25020
+    },
+    {
+      "file": "packs/furniture-kit/rugsquare.glb",
+      "bytes": 3180
+    },
+    {
+      "file": "packs/furniture-kit/rugrounded.glb",
+      "bytes": 10876
+    },
+    {
+      "file": "packs/furniture-kit/shower.glb",
+      "bytes": 52020
+    },
+    {
+      "file": "packs/furniture-kit/sidetable.glb",
+      "bytes": 8800
+    },
+    {
+      "file": "packs/furniture-kit/showerround.glb",
+      "bytes": 72048
+    },
+    {
+      "file": "packs/furniture-kit/sidetabledrawers.glb",
+      "bytes": 19072
+    },
+    {
+      "file": "packs/furniture-kit/speakersmall.glb",
+      "bytes": 15244
+    },
+    {
+      "file": "packs/furniture-kit/speaker.glb",
+      "bytes": 15744
+    },
+    {
+      "file": "packs/furniture-kit/stairs.glb",
+      "bytes": 21616
+    },
+    {
+      "file": "packs/furniture-kit/stairscorner.glb",
+      "bytes": 21576
+    },
+    {
+      "file": "packs/furniture-kit/stairsopen.glb",
+      "bytes": 39924
+    },
+    {
+      "file": "packs/furniture-kit/stoolbar.glb",
+      "bytes": 11816
+    },
+    {
+      "file": "packs/furniture-kit/table.glb",
+      "bytes": 8196
+    },
+    {
+      "file": "packs/furniture-kit/stoolbarsquare.glb",
+      "bytes": 9784
+    },
+    {
+      "file": "packs/furniture-kit/tablecloth.glb",
+      "bytes": 9920
+    },
+    {
+      "file": "packs/furniture-kit/tablecoffee.glb",
+      "bytes": 8256
+    },
+    {
+      "file": "packs/furniture-kit/stairsopensingle.glb",
+      "bytes": 24600
+    },
+    {
+      "file": "packs/furniture-kit/tablecoffeeglasssquare.glb",
+      "bytes": 9448
+    },
+    {
+      "file": "packs/furniture-kit/tablecoffeeglass.glb",
+      "bytes": 9428
+    },
+    {
+      "file": "packs/furniture-kit/tablecoffeesquare.glb",
+      "bytes": 8276
+    },
+    {
+      "file": "packs/furniture-kit/tablecross.glb",
+      "bytes": 12140
+    },
+    {
+      "file": "packs/furniture-kit/tablecrosscloth.glb",
+      "bytes": 13852
+    },
+    {
+      "file": "packs/furniture-kit/tableglass.glb",
+      "bytes": 9848
+    },
+    {
+      "file": "packs/furniture-kit/televisionantenna.glb",
+      "bytes": 4500
+    },
+    {
+      "file": "packs/furniture-kit/tableround.glb",
+      "bytes": 6444
+    },
+    {
+      "file": "packs/furniture-kit/televisionmodern.glb",
+      "bytes": 6368
+    },
+    {
+      "file": "packs/furniture-kit/televisionvintage.glb",
+      "bytes": 19392
+    },
+    {
+      "file": "packs/furniture-kit/toaster.glb",
+      "bytes": 14924
+    },
+    {
+      "file": "packs/furniture-kit/toilet.glb",
+      "bytes": 18112
+    },
+    {
+      "file": "packs/furniture-kit/toiletsquare.glb",
+      "bytes": 17548
+    },
+    {
+      "file": "packs/furniture-kit/trashcan.glb",
+      "bytes": 6452
+    },
+    {
+      "file": "packs/furniture-kit/wallcorner.glb",
+      "bytes": 4460
+    },
+    {
+      "file": "packs/furniture-kit/wall.glb",
+      "bytes": 3340
+    },
+    {
+      "file": "packs/furniture-kit/wallcornerrond.glb",
+      "bytes": 10448
+    },
+    {
+      "file": "packs/furniture-kit/walldoorway.glb",
+      "bytes": 6444
+    },
+    {
+      "file": "packs/furniture-kit/walldoorwaywide.glb",
+      "bytes": 6468
+    },
+    {
+      "file": "packs/furniture-kit/wallhalf.glb",
+      "bytes": 3348
+    },
+    {
+      "file": "packs/furniture-kit/wallwindow.glb",
+      "bytes": 10744
+    },
+    {
+      "file": "packs/furniture-kit/washer.glb",
+      "bytes": 48104
+    },
+    {
+      "file": "packs/furniture-kit/wallwindowslide.glb",
+      "bytes": 14564
+    },
+    {
+      "file": "packs/furniture-kit/washerdryerstacked.glb",
+      "bytes": 64060
+    }
+  ],
+  "errors": []
+}

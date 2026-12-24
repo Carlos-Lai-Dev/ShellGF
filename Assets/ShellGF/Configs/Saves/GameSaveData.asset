@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d1c3c4dbc4f8384087a42b260f1b9fb, type: 3}
+  m_Name: GameSaveData
+  m_EditorClassIdentifier: 
+  version: 1
+  defaults: {fileID: 11400000, guid: c5c5fe7cda1a2144a8e89a98bc663637, type: 2}
+  encryptionKey: GRXbUnF2Molmw5fb5cPJGrR4lWsM06z1U+zUaCh16V1vAjJIjPPGpIUB0Z+Q0kFvGFRD5Jm4zIE1oBubHTTtcA==
+  player: {fileID: 11400000, guid: b0c9029382bfdc84e8661d574a5d78e7, type: 2}

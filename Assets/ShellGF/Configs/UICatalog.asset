@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b21c999f43fea94c9665abf7dc818c9, type: 3}
+  m_Name: UICatalog
+  m_EditorClassIdentifier: 
+  entries:
+  - id: 4
+    prefab:
+      m_AssetGUID: d3f49fb88733c9f40b2d7bd145211741
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    layer: 0
+    lifetime: 0
+  - id: 5
+    prefab:
+      m_AssetGUID: abee11a9ca43bde4db23049391e3f772
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    layer: 0
+    lifetime: 0
+  - id: 6
+    prefab:
+      m_AssetGUID: c0c1bbb65c8ad5048889aba7a897cb3c
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    layer: 2
+    lifetime: 1
+  - id: 7
+    prefab:
+      m_AssetGUID: 2e6c6e2c42ca5984a8c6919206e91917
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    layer: 2
+    lifetime: 1
+  - id: 8
+    prefab:
+      m_AssetGUID: b3101b01ff11f55469e3d0561ba7dfd9
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    layer: 1
+    lifetime: 0
+  - id: 9
+    prefab:
+      m_AssetGUID: 193daf1662109e34bae5bf08412b9bd9
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    layer: 1
+    lifetime: 0
+  - id: 10
+    prefab:
+      m_AssetGUID: 00023d75701e7ce4c816a56d4b1c7aea
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    layer: 2
+    lifetime: 0
