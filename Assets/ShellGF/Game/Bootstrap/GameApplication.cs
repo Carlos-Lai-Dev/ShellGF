@@ -24,6 +24,13 @@ namespace ShellGF.Game.Bootstrap
     {
         /// <summary>供当前游戏界面的按钮回调获取已由 Mono 组件登记的模块。</summary>
         public static GameApplication Instance { get; private set; }
+        /// <summary>供业务层在场景 UI 打开前通过 ShellGF ResourceModule (AA) 异步预加载场景资源。</summary>
+        public static Func<SceneId, UniTask> BeforeScenePreparedAsync;
+        /// <summary>供业务层在场景切换释放 Scene 生命周期资源前清理本地缓存引用。</summary>
+        public static Action OnSceneResourcesReleasing;
+
+        [SerializeField] private bool autoSaveOnPauseOrQuit;
+
         public SettingsModule Settings { get; private set; }
         public LocalizationModule Localization { get; private set; }
         public ResourceModule Resources { get; private set; }
@@ -61,7 +68,12 @@ namespace ShellGF.Game.Bootstrap
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetInstance() => Instance = null;
+        private static void ResetInstance()
+        {
+            Instance = null;
+            BeforeScenePreparedAsync = null;
+            OnSceneResourcesReleasing = null;
+        }
 
         protected override void Awake()
         {
@@ -81,7 +93,7 @@ namespace ShellGF.Game.Bootstrap
             TryLoadOnStartup();
             Settings.Changed += ApplyDisplaySettings;
             ApplyDisplaySettings(Settings.Current);
-            if (Scenes.CurrentScene == SceneId.MenuScene)
+            if (Scenes.CurrentScene == SceneId.MenuScene || Scenes.CurrentScene == SceneId.GameScene)
             {
                 bool inputWasEnabled = UI.InputEnabled;
                 UI.InputEnabled = false;
@@ -111,7 +123,18 @@ namespace ShellGF.Game.Bootstrap
             try { Load(); }
             catch (Exception error) when (error is InvalidDataException || error is IOException || error is UnauthorizedAccessException)
             {
-                Debug.LogWarning($"[ShellGF] 启动自动读档失败，已使用初始数据；原因：{error.Message}");
+                Debug.LogWarning($"[ShellGF] 主存档读取失败，尝试从备份恢复；原因：{error.Message}");
+                try
+                {
+                    if (RestoreSaveBackup())
+                        Debug.Log("[ShellGF] 已成功从 ShellGF 备份存档恢复进度。");
+                    else
+                        Debug.LogWarning("[ShellGF] 无可用备份存档，已使用初始默认数据。");
+                }
+                catch (Exception backupError)
+                {
+                    Debug.LogWarning($"[ShellGF] 备份存档同样不可用，已使用初始默认数据；原因：{backupError.Message}");
+                }
             }
         }
 
@@ -151,6 +174,7 @@ namespace ShellGF.Game.Bootstrap
                 UI.InputEnabled = false;
                 Audio.StopMusic();
                 await UI.PrepareForSceneChangeAsync();
+                OnSceneResourcesReleasing?.Invoke();
                 await Pool.ReleaseSceneResourcesAsync();
                 await Audio.ReleaseSceneResourcesAsync();
                 await Scenes.SwitchAsync(target);
@@ -172,6 +196,8 @@ namespace ShellGF.Game.Bootstrap
 
         private async UniTask PrepareSceneAsync()
         {
+            if (BeforeScenePreparedAsync != null)
+                await BeforeScenePreparedAsync(Scenes.CurrentScene);
             var (panel, music) = Scenes.CurrentScene switch
             {
                 SceneId.MenuScene => (UIId.MainMenuPanel, AudioId.MenuMusic),
@@ -209,6 +235,19 @@ namespace ShellGF.Game.Bootstrap
         {
             isAppPaused = pauseStatus;
             ApplyBackgroundAudioMute();
+            if (pauseStatus && autoSaveOnPauseOrQuit) TryAutoSave();
+        }
+
+        private void OnApplicationQuit()
+        {
+            if (autoSaveOnPauseOrQuit) TryAutoSave();
+        }
+
+        private void TryAutoSave()
+        {
+            if (Instance != this || Saves == null || !Saves.IsInitialized) return;
+            try { Saves.Save(); }
+            catch (Exception error) { Debug.LogWarning($"[ShellGF] 自动存档失败：{error.Message}"); }
         }
 
         private void ApplyBackgroundAudioMute()

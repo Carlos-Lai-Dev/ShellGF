@@ -20,8 +20,19 @@ game.SwitchScene(SceneId.MenuScene); // 返回菜单
 
 需要等待转场结束时，用 await game.SwitchSceneAsync(...)，放在 async 方法中。
 
-转场会自动完成：锁定输入并清空提示 → 黑幕 → 清理旧资源 → 加载场景 → 准备 UI 和音乐 → 恢复画面。
+转场会自动完成：锁定输入并清空提示 → 黑幕 → 触发 `OnSceneResourcesReleasing` → 清理旧资源 → 加载场景 → 触发 `BeforeScenePreparedAsync` → 准备 UI 和音乐 → 恢复画面。
 旧场景会被卸载，不需要自己重复清理 UI、池和音频。
+
+编辑器调试时可直接打开 `GameScene` 启动，入口会自动准备对应 UI、音乐并淡入黑幕。
+
+## 场景资源扩展钩子
+
+业务层可在黑幕期间通过 `GameApplication` 静态钩子挂载场景级自定义预加载与缓存清理（如通过 `ResourceModule` 预加载关卡资源）：
+
+```csharp
+GameApplication.BeforeScenePreparedAsync = async scene => { /* 在 UI 打开与淡入前预加载 */ };
+GameApplication.OnSceneResourcesReleasing = () => { /* 在场景资源释放前清理业务缓存 */ };
+```
 
 ## 调整效果
 

@@ -101,7 +101,7 @@
       "url": "https://packages.unity.cn"
     },
     "com.unity.pipeline": {
-      "version": "file:D:/UnityProjects/ShellGF/Tools/UnityTrueCLI/com.unity.pipeline",
+      "version": "file:../Tools/UnityTrueCLI/com.unity.pipeline",
       "depth": 0,
       "source": "local",
       "dependencies": {

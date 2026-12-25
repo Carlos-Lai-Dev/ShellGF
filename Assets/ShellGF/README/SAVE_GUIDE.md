@@ -33,9 +33,9 @@ game.RestoreSaveBackup(); // 恢复上一份备份
 - **WebGL / H5**（`PlayerPrefsSaveStorage`，`SaveComponent` 自动切换）：以 Base64 保存加密字节到 `PlayerPrefs`（底层自动同步浏览器 IndexedDB），主档与备份键分别为 `ShellGF.Save.Main`、`ShellGF.Save.Bak`。
 - **云存档扩展**：后续接入平台云存档时，实现 `ISaveStorage` 并通过 `SaveModule(saveData, storage)` 注入即可，无需修改 `SaveModule` 或业务代码。
 
-以上内置后端均为**本地存档**。编辑器中保存或成功读档，也会将当前 SO 资产写盘，方便停止运行后查看；退出不会自动保存。
+以上内置后端均为**本地存档**。编辑器中保存或成功读档，也会将当前 SO 资产写盘，方便停止运行后查看；默认切后台与退出不自动保存，如需启用可在 `GameApplication` Inspector 勾选 `autoSaveOnPauseOrQuit`。
 
-读档失败时保留当前数据，可尝试恢复备份。不要更换当前总 SO 的密钥，否则旧档无法读取。
+`GameApplication` 启动时会自动尝试读档；若主存档损坏，会自动尝试调用 `RestoreSaveBackup()` 从备份恢复（恢复前会保留原损坏存档副本，无可用备份时保持初始默认数据）。底层 `SaveModule` 仍不自动读档、保存或恢复备份。不要更换当前总 SO 的密钥，否则旧档无法读取。
 坏档不会自动覆盖；没有备份时，先保留并移走坏文件，再新建存档。
 
 ## 增加数据
