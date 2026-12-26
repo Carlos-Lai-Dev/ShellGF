@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using ShellGF.Runtime.Scenes;
 using ShellGF.Runtime.UI;
 using UnityEngine;
@@ -13,9 +14,11 @@ namespace ShellGF.Game.UI
         [SerializeField] private Button languageButton;
         [SerializeField] private UILanguageDropUp languageDropUp;
         [SerializeField] private Button quitButton;
+        private bool promptPending;
 
         protected override void OnOpened()
         {
+            promptPending = false;
             startButton.onClick.AddListener(StartGame);
             settingsButton.onClick.AddListener(OpenSettings);
             languageButton.onClick.AddListener(ToggleLanguageMenu);
@@ -25,6 +28,7 @@ namespace ShellGF.Game.UI
 
         protected override void OnClosed()
         {
+            promptPending = false;
             startButton.onClick.RemoveListener(StartGame);
             settingsButton.onClick.RemoveListener(OpenSettings);
             languageButton.onClick.RemoveListener(ToggleLanguageMenu);
@@ -34,12 +38,14 @@ namespace ShellGF.Game.UI
 
         private void StartGame()
         {
+            if (promptPending) return;
             if (languageDropUp != null) languageDropUp.Collapse();
             Game.SwitchScene(SceneId.GameScene);
         }
 
         private void OpenSettings()
         {
+            if (promptPending) return;
             if (languageDropUp != null) languageDropUp.Collapse();
             Game.UI.Open(UIId.SettingsWindow);
         }
@@ -49,10 +55,22 @@ namespace ShellGF.Game.UI
             if (languageDropUp != null) languageDropUp.Toggle();
         }
 
-        private void QuitGame()
+        private void QuitGame() => QuitGameAsync().Forget();
+
+        private async UniTaskVoid QuitGameAsync()
         {
+            if (promptPending || !IsOpen || Game == null || Game.Prompts == null || !Game.Prompts.IsInitialized) return;
+            promptPending = true;
             if (languageDropUp != null) languageDropUp.Collapse();
-            Game.Prompts.Confirm("NoticeQuit", Game.Quit);
+            try
+            {
+                bool confirmed = await Game.Prompts.ConfirmAsync("NoticeQuit");
+                if (confirmed && this != null && IsOpen) Game.Quit();
+            }
+            finally
+            {
+                promptPending = false;
+            }
         }
     }
 }

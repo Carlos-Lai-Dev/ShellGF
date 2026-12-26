@@ -37,12 +37,13 @@ namespace ShellGF.Runtime.UI
 
         private readonly Dictionary<Button, ButtonFeedback> buttonFeedbacks = new Dictionary<Button, ButtonFeedback>();
         private int feedbackVersion;
-        private Action close;
+        private Action<bool> close;
         private UIRoot uiRoot;
         private UniTaskCompletionSource closeCompleted;
         private UITweenPlayback playback;
         private PanelState state = PanelState.Hidden;
         private bool closeRequested;
+        private bool pendingRestoreWindow = true;
         private RectTransform panelRect;
         private Vector3 visiblePosition, visibleScale;
         private Quaternion visibleRotation;
@@ -59,10 +60,14 @@ namespace ShellGF.Runtime.UI
         public bool HasOpeningAnimation => UITweenPlayback.IsAvailable(OpeningAnimation);
         public bool HasClosingAnimation => UITweenPlayback.IsAvailable(ClosingAnimation);
         public float OpeningAlpha => uiRoot != null ? uiRoot.OpeningAlpha : 0f;
-        internal void CancelPendingClose() => closeRequested = false;
+        internal void CancelPendingClose()
+        {
+            closeRequested = false;
+            pendingRestoreWindow = true;
+        }
 
         /// <summary>可直接绑定关闭按钮；隐藏后保留实例和资源，重复关闭安全。</summary>
-        public void RequestClose() => close?.Invoke();
+        public void RequestClose() => close?.Invoke(true);
 
         /// <summary>使用 UIRoot 的统一模板播放当前按钮；未配置动画则直接完成。</summary>
         public UniTask PlayButtonAnimationAsync(Transform button) => UITweenPlayback.PlayAsync(ButtonAnimation, button);
@@ -127,7 +132,7 @@ namespace ShellGF.Runtime.UI
             }
         }
 
-        internal void Bind(ResourceScope resources, UIRoot root, Action requestClose)
+        internal void Bind(ResourceScope resources, UIRoot root, Action<bool> requestClose)
         {
             uiRoot = root;
             Resources = resources;
@@ -147,20 +152,31 @@ namespace ShellGF.Runtime.UI
             SetVisible(true);
             ClearSelection();
             if (this == null || !IsOpen) return;
-            // 只在首次加载时激活。缓存界面的重新显示不切换 GameObject 激活状态。
-            if (!gameObject.activeSelf) gameObject.SetActive(true);
-            // OnEnable 中允许请求关闭，此时不能继续发出打开通知。
-            if (IsOpen)
+            // 只在首次加载时激活；切换激活与 OnOpened 均在原事件上执行，确保 Awake/OnEnable/OnOpened 绑定的按钮不破坏路由。
+            SetButtonEvents(true);
+            try
             {
-                // 业务监听始终增删在原事件上；固定反馈路由不随开关重建或退订。
-                SetButtonEvents(true);
-                try
+                if (!gameObject.activeSelf) gameObject.SetActive(true);
+                // OnEnable 中允许请求关闭，此时不能继续发出打开通知。
+                if (this != null && IsOpen)
                 {
                     OnOpened();
                     if (this != null && IsOpen) InitializeButtonFeedback();
                 }
-                finally { SetButtonEvents(false); }
             }
+            catch
+            {
+                // 业务 OnOpened 抛异常时回滚至 Hidden，避免面板永久卡死在 Opening 并拦截全屏射线。
+                if (this != null && state == PanelState.Opening)
+                {
+                    state = PanelState.Hidden;
+                    closeRequested = false;
+                    pendingRestoreWindow = true;
+                    SetVisible(false);
+                }
+                throw;
+            }
+            finally { SetButtonEvents(false); }
             if (this == null || !IsOpen) return;
             // 业务刷新允许调整布局；动画开始前保存本次的正常显示姿态。
             CaptureVisiblePose();
@@ -181,24 +197,33 @@ namespace ShellGF.Runtime.UI
             if (!IsOpening) return;
             StopTransition();
             if (this == null || !IsOpening) return;
+            // 恢复入场动画前记录的标准姿态，避免动画被提前截断时把过冲缩放固化到 visibleScale 导致持续漂移。
+            RestoreVisiblePose();
+            if (Visibility != null) Visibility.alpha = 1f;
             state = PanelState.Visible;
-            CaptureVisiblePose();
             if (closeRequested)
             {
+                bool restoreWindow = pendingRestoreWindow;
                 closeRequested = false;
-                // 回到模块执行打开期间排队的关闭请求。
-                close?.Invoke();
+                pendingRestoreWindow = true;
+                // 回到模块执行打开期间排队的关闭请求，保留原始 restoreWindow 语义以防破坏窗口栈。
+                close?.Invoke(restoreWindow);
             }
-            else
+            else if (Visibility != null)
             {
                 Visibility.interactable = true;
             }
         }
 
-        internal void NotifyClosed()
+        internal void NotifyClosed(bool restoreWindow = true)
         {
             if (!IsOpen) return;
-            if (IsOpening) { closeRequested = true; return; }
+            if (IsOpening)
+            {
+                closeRequested = true;
+                pendingRestoreWindow = restoreWindow;
+                return;
+            }
             // 同时保留打开后由业务或拖动调整的正常位置，随后才让退场动画修改它。
             CaptureVisiblePose();
             state = PanelState.Closing;
@@ -280,20 +305,24 @@ namespace ShellGF.Runtime.UI
             if (opening)
             {
                 panelRect.localScale = visibleScale * 0.84f;
-                DOTween.To(() => panelRect.localScale, s => panelRect.localScale = s, visibleScale, 0.26f)
+                DOTween.To(() => panelRect.localScale, s => panelRect.localScale = s, visibleScale, 0.22f)
                     .SetTarget(panelRect)
                     .SetEase(Ease.OutBack)
-                    .SetUpdate(true);
+                    .SetUpdate(true)
+                    .SetLink(gameObject, LinkBehaviour.KillOnDestroy);
             }
             else
             {
                 DOTween.To(() => panelRect.localScale, s => panelRect.localScale = s, visibleScale * 0.86f, 0.18f)
                     .SetTarget(panelRect)
                     .SetEase(Ease.InBack)
-                    .SetUpdate(true);
+                    .SetUpdate(true)
+                    .SetLink(gameObject, LinkBehaviour.KillOnDestroy);
             }
 #endif
         }
+
+        private void OnDestroy() => StopTransition();
 
         private void StopTransition()
         {
@@ -319,6 +348,7 @@ namespace ShellGF.Runtime.UI
             state = PanelState.Released;
             feedbackVersion++;
             closeRequested = false;
+            pendingRestoreWindow = true;
             close = null;
             var completed = closeCompleted;
             closeCompleted = null;

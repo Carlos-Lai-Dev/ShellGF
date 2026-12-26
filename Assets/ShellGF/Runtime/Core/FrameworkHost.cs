@@ -93,12 +93,32 @@ namespace ShellGF.Runtime.Core
 
         private async UniTask RunShutdownAsync()
         {
-            while (activeModuleCount > 0)
+            List<Exception> errors = null;
+            try
             {
-                var module = modules[--activeModuleCount];
-                await module.ShutdownAsync();
+                while (activeModuleCount > 0)
+                {
+                    var module = modules[--activeModuleCount];
+                    try
+                    {
+                        await module.ShutdownAsync();
+                    }
+                    catch (Exception error)
+                    {
+                        errors ??= new List<Exception>();
+                        errors.Add(error);
+                    }
+                }
             }
-            State = FrameworkState.Stopped;
+            finally
+            {
+                State = FrameworkState.Stopped;
+            }
+            if (errors != null)
+            {
+                if (errors.Count == 1) throw errors[0];
+                throw new AggregateException("框架关闭期间有多个模块发生异常。", errors);
+            }
         }
     }
 }

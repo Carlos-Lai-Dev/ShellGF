@@ -8,6 +8,7 @@ namespace ShellGF.Runtime.Saving
     public sealed class PlayerPrefsSaveStorage : ISaveStorage
     {
         private const string DefaultKeyPrefix = "ShellGF.Save";
+        private readonly string keyPrefix;
         private readonly string mainKey;
         private readonly string backupKey;
         private readonly string beforeRestoreKey;
@@ -16,6 +17,7 @@ namespace ShellGF.Runtime.Saving
         {
             if (string.IsNullOrWhiteSpace(keyPrefix))
                 throw new ArgumentException("存档键前缀不能为空。", nameof(keyPrefix));
+            this.keyPrefix = keyPrefix;
             mainKey = keyPrefix + ".Main";
             backupKey = keyPrefix + ".Bak";
             beforeRestoreKey = keyPrefix + ".BeforeRestore";
@@ -42,6 +44,17 @@ namespace ShellGF.Runtime.Saving
             if (Exists())
                 PlayerPrefs.SetString(beforeRestoreKey, PlayerPrefs.GetString(mainKey));
             PlayerPrefs.SetString(mainKey, Convert.ToBase64String(backupBytes));
+            PlayerPrefs.Save();
+        }
+
+        public void QuarantineMain(string tag)
+        {
+            if (!PlayerPrefs.HasKey(mainKey)) return;
+            string safeTag = string.IsNullOrWhiteSpace(tag) ? "corrupt" : tag;
+            string raw = PlayerPrefs.GetString(mainKey);
+            if (!string.IsNullOrEmpty(raw))
+                PlayerPrefs.SetString(keyPrefix + "." + safeTag, raw);
+            PlayerPrefs.DeleteKey(mainKey);
             PlayerPrefs.Save();
         }
 

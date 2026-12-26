@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using ShellGF.Runtime.Audio;
 using ShellGF.Runtime.Scenes;
 using UnityEngine;
@@ -13,11 +14,13 @@ namespace ShellGF.Game.UI
         [SerializeField] private Button returnButton;
         private float previousTimeScale;
         private bool paused;
+        private bool promptPending;
         private AudioModule audioModule;
         private bool resumeMusic;
 
         protected override void OnOpened()
         {
+            promptPending = false;
             previousTimeScale = Time.timeScale;
             paused = true;
             Time.timeScale = 0f;
@@ -30,13 +33,35 @@ namespace ShellGF.Game.UI
 
         protected override void OnClosed()
         {
+            promptPending = false;
             resumeButton.onClick.RemoveListener(ResumeGame);
             returnButton.onClick.RemoveListener(ReturnToMenu);
             RestoreGame();
         }
 
-        private void ResumeGame() => RequestClose();
-        private void ReturnToMenu() => Game.Prompts.Confirm("NoticeReturnMenu", ReturnConfirmed);
+        private void ResumeGame()
+        {
+            if (promptPending) Game?.Prompts?.Clear();
+            RequestClose();
+        }
+
+        private void ReturnToMenu() => ReturnToMenuAsync().Forget();
+
+        private async UniTaskVoid ReturnToMenuAsync()
+        {
+            if (promptPending || !IsOpen || Game == null || Game.Prompts == null || !Game.Prompts.IsInitialized) return;
+            promptPending = true;
+            try
+            {
+                bool confirmed = await Game.Prompts.ConfirmAsync("NoticeReturnMenu");
+                if (confirmed && this != null && IsOpen) ReturnConfirmed();
+            }
+            finally
+            {
+                promptPending = false;
+            }
+        }
+
         private void ReturnConfirmed()
         {
             resumeMusic = false;

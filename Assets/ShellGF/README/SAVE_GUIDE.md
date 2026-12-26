@@ -35,8 +35,8 @@ game.RestoreSaveBackup(); // 恢复上一份备份
 
 以上内置后端均为**本地存档**。编辑器中保存或成功读档，也会将当前 SO 资产写盘，方便停止运行后查看；默认切后台与退出不自动保存，如需启用可在 `GameApplication` Inspector 勾选 `autoSaveOnPauseOrQuit`。
 
-`GameApplication` 启动时会自动尝试读档；若主存档损坏，会自动尝试调用 `RestoreSaveBackup()` 从备份恢复（恢复前会保留原损坏存档副本，无可用备份时保持初始默认数据）。底层 `SaveModule` 仍不自动读档、保存或恢复备份。不要更换当前总 SO 的密钥，否则旧档无法读取。
-坏档不会自动覆盖；没有备份时，先保留并移走坏文件，再新建存档。
+`GameApplication` 启动时会自动尝试读档；若主存档损坏或版本不兼容，会自动尝试调用 `RestoreSaveBackup()` 从备份恢复（恢复前会保留原损坏存档副本）；若无可用备份，则自动调用 `Saves.QuarantineCorruptMain(...)` 保留并隔离原文件，再回退初始默认数据以恢复正常写入。底层 `SaveModule` 仍不自动读档、保存或恢复备份。不要更换当前总 SO 的密钥，否则旧档无法读取。
+坏档不会自动覆盖；手动处理无备份坏档时，可调用 `Saves.QuarantineCorruptMain()` 保留并移走坏文件后再保存。
 
 ## 增加数据
 

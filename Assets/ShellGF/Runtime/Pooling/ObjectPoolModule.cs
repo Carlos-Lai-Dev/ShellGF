@@ -22,13 +22,22 @@ namespace ShellGF.Runtime.Pooling
         private readonly Dictionary<GameObject, PoolInstance> instances = new Dictionary<GameObject, PoolInstance>();
         private PoolRoot root;
         private int sceneVersion;
+        private int spawnedCount;
         private AsyncLazy sceneRelease;
         private AsyncLazy shutdown;
 
         public bool IsInitialized { get; private set; }
         public int PoolCount => pools.Count;
-        public int SpawnedCount => instances.Values.Count(item => item.Spawned);
-        public int IdleCount => pools.Values.Sum(pool => pool.Idle.Count);
+        public int SpawnedCount => spawnedCount;
+        public int IdleCount
+        {
+            get
+            {
+                int total = 0;
+                foreach (var pool in pools.Values) total += pool.Idle.Count;
+                return total;
+            }
+        }
         private bool CanSpawn => IsInitialized && sceneRelease == null && shutdown == null;
 
         public ObjectPoolModule(ResourceModule resources, PoolRoot rootPrefab, PoolCatalog catalog, Transform parent = null)
@@ -96,14 +105,17 @@ namespace ShellGF.Runtime.Pooling
             if (item == null) item = CreateInstance(pool);
             var target = item.Object.transform;
             var template = pool.Prefab.Value.transform;
-            target.SetParent(parent != null ? parent : root.transform, false);
+            var desiredParent = parent != null ? parent : root.transform;
+            if (target.parent != desiredParent) target.SetParent(desiredParent, false);
             target.localPosition = template.localPosition;
             target.localRotation = template.localRotation;
             target.localScale = template.localScale;
             item.Spawned = true;
-            item.Object.SetActive(true);
-            foreach (var callback in item.Callbacks)
-                if (callback is MonoBehaviour behaviour && behaviour != null) callback.OnSpawned();
+            spawnedCount++;
+            if (!item.Object.activeSelf) item.Object.SetActive(true);
+            var callbacks = item.Callbacks;
+            for (int i = 0; i < callbacks.Length; i++)
+                if (callbacks[i] is MonoBehaviour behaviour && behaviour != null) callbacks[i].OnSpawned();
             return item.Object;
         }
 
@@ -112,19 +124,22 @@ namespace ShellGF.Runtime.Pooling
         {
             if (ReferenceEquals(instance, null) || !instances.TryGetValue(instance, out var item) || !item.Spawned) return false;
             item.Spawned = false;
+            spawnedCount--;
             try
             {
-                foreach (var callback in item.Callbacks)
-                    if (callback is MonoBehaviour behaviour && behaviour != null) callback.OnReturned();
+                var callbacks = item.Callbacks;
+                for (int i = 0; i < callbacks.Length; i++)
+                    if (callbacks[i] is MonoBehaviour behaviour && behaviour != null) callbacks[i].OnReturned();
             }
             finally
             {
-                if (item.Object != null) item.Object.SetActive(false);
+                if (item.Object != null && item.Object.activeSelf) item.Object.SetActive(false);
                 if (item.Object == null || item.Pool.Release != null || item.Pool.Idle.Count >= item.Pool.Entry.MaxIdleCount)
                     DestroyInstance(item);
                 else
                 {
-                    item.Object.transform.SetParent(root.IdleRoot, false);
+                    if (item.Object.transform.parent != root.IdleRoot)
+                        item.Object.transform.SetParent(root.IdleRoot, false);
                     item.Pool.Idle.Push(item);
                 }
             }
@@ -170,8 +185,13 @@ namespace ShellGF.Runtime.Pooling
         private void DestroyInstance(PoolInstance item)
         {
             if (!item.Pool.Instances.Remove(item)) return;
+            if (item.Spawned)
+            {
+                item.Spawned = false;
+                spawnedCount--;
+            }
             instances.Remove(item.Object);
-            if (item.Object != null) item.Object.SetActive(false);
+            if (item.Object != null && item.Object.activeSelf) item.Object.SetActive(false);
             DestroyObject(item.Object);
         }
 

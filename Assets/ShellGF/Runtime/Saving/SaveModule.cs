@@ -90,6 +90,15 @@ namespace ShellGF.Runtime.Saving
             return true;
         }
 
+        /// <summary>隔离无法读取或版本不兼容的正式存档副本并解除后续写入阻塞，不删除原文件。</summary>
+        public bool QuarantineCorruptMain(string tag = "corrupt")
+        {
+            EnsureInitialized();
+            if (!storage.Exists()) return false;
+            storage.QuarantineMain(tag);
+            return true;
+        }
+
         public bool Exists() => storage.Exists();
         public bool HasBackup() => storage.HasBackup();
 

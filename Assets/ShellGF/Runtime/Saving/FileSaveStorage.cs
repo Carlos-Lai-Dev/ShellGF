@@ -37,6 +37,14 @@ namespace ShellGF.Runtime.Saving
             AtomicFile.Write(FilePath, backupBytes);
         }
 
+        public void QuarantineMain(string tag)
+        {
+            if (!File.Exists(FilePath)) return;
+            string safeTag = string.IsNullOrWhiteSpace(tag) ? "corrupt" : tag;
+            string quarantinedPath = FilePath + "." + safeTag + "." + Guid.NewGuid().ToString("N");
+            File.Move(FilePath, quarantinedPath);
+        }
+
         private static byte[] ReadFile(string path)
         {
             try { return File.ReadAllBytes(path); }

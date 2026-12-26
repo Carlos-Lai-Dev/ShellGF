@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Security.Cryptography;
 using Cysharp.Threading.Tasks;
 using ShellGF.Game.Modules;
 using ShellGF.Game.Saving;
@@ -26,7 +27,9 @@ namespace ShellGF.Game.Bootstrap
         public static GameApplication Instance { get; private set; }
         /// <summary>供业务层在场景 UI 打开前通过 ShellGF ResourceModule (AA) 异步预加载场景资源。</summary>
         public static Func<SceneId, UniTask> BeforeScenePreparedAsync;
-        /// <summary>供业务层在场景切换释放 Scene 生命周期资源前清理本地缓存引用。</summary>
+        /// <summary>供业务层在场景切换释放对象池与卸载旧场景前停止业务渲染并归还池对象。</summary>
+        public static Action OnSceneChanging;
+        /// <summary>供业务层在对象池释放与旧场景卸载完成后清理场景级本地缓存与资源句柄。</summary>
         public static Action OnSceneResourcesReleasing;
 
         [SerializeField] private bool autoSaveOnPauseOrQuit;
@@ -72,6 +75,7 @@ namespace ShellGF.Game.Bootstrap
         {
             Instance = null;
             BeforeScenePreparedAsync = null;
+            OnSceneChanging = null;
             OnSceneResourcesReleasing = null;
         }
 
@@ -85,7 +89,7 @@ namespace ShellGF.Game.Bootstrap
                 return;
             }
             base.Awake();
-            UI.CreateRoot();
+            UI?.CreateRoot();
         }
 
         protected override async UniTask OnStartedAsync()
@@ -95,20 +99,24 @@ namespace ShellGF.Game.Bootstrap
             ApplyDisplaySettings(Settings.Current);
             if (Scenes.CurrentScene == SceneId.MenuScene || Scenes.CurrentScene == SceneId.GameScene)
             {
-                bool inputWasEnabled = UI.InputEnabled;
-                UI.InputEnabled = false;
+                UI.PushInputLock();
                 try
                 {
                     await PrepareSceneAsync();
+                    if (UI == null || !UI.IsInitialized) return;
                     await UI.FadeInAsync();
                 }
-                finally { EndLoading(inputWasEnabled); }
+                finally { EndLoading(); }
             }
             else await SwitchSceneAsync(SceneId.MenuScene);
         }
 
-        /// <summary>供普通按钮回调直接调用；异步任务及错误由入口内部接管。</summary>
-        public void SwitchScene(SceneId target) => SwitchSceneAsync(target).Forget();
+        /// <summary>供普通按钮回调直接调用；已有场景切换进行中时安全忽略，异步任务及错误由入口内部接管。</summary>
+        public void SwitchScene(SceneId target)
+        {
+            if (sceneTransition != null) return;
+            SwitchSceneAsync(target).Forget();
+        }
 
         public void Quit() => QuitAsync().Forget();
 
@@ -121,19 +129,37 @@ namespace ShellGF.Game.Bootstrap
         private void TryLoadOnStartup()
         {
             try { Load(); }
-            catch (Exception error) when (error is InvalidDataException || error is IOException || error is UnauthorizedAccessException)
+            catch (Exception error) when (error is InvalidDataException || error is NotSupportedException ||
+                error is FormatException || error is CryptographicException ||
+                error is IOException || error is UnauthorizedAccessException)
             {
                 Debug.LogWarning($"[ShellGF] 主存档读取失败，尝试从备份恢复；原因：{error.Message}");
+                bool restored = false;
                 try
                 {
-                    if (RestoreSaveBackup())
+                    restored = RestoreSaveBackup();
+                    if (restored)
                         Debug.Log("[ShellGF] 已成功从 ShellGF 备份存档恢复进度。");
                     else
-                        Debug.LogWarning("[ShellGF] 无可用备份存档，已使用初始默认数据。");
+                        Debug.LogWarning("[ShellGF] 无可用备份存档，将隔离损坏/不兼容主档并使用初始默认数据。");
                 }
                 catch (Exception backupError)
                 {
-                    Debug.LogWarning($"[ShellGF] 备份存档同样不可用，已使用初始默认数据；原因：{backupError.Message}");
+                    Debug.LogWarning($"[ShellGF] 备份存档同样不可用，将隔离损坏/不兼容主档并使用初始默认数据；原因：{backupError.Message}");
+                }
+
+                if (!restored)
+                {
+                    try
+                    {
+                        string tag = error is NotSupportedException ? "incompatible" : "corrupt";
+                        Saves.QuarantineCorruptMain(tag);
+                    }
+                    catch (Exception quarantineError)
+                    {
+                        Debug.LogWarning($"[ShellGF] 隔离损坏/不兼容主档失败：{quarantineError.Message}");
+                    }
+                    Saves.NewGame();
                 }
             }
         }
@@ -144,21 +170,33 @@ namespace ShellGF.Game.Bootstrap
 
         private async UniTask QuitAsync()
         {
-            Settings.Save();
-            await ShutdownFrameworkAsync();
+            if (autoSaveOnPauseOrQuit) TryAutoSave();
+            TrySaveSettings();
+            try
+            {
+                await ShutdownFrameworkAsync();
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning($"[ShellGF] 退出关闭框架期间发生异常：{error.Message}");
+            }
+            finally
+            {
 #if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
+                UnityEditor.EditorApplication.isPlaying = false;
 #else
-            Application.Quit();
+                Application.Quit();
 #endif
+            }
         }
 
-        /// <summary>确认反馈之后调用：淡出、切换场景、准备 UI 与音乐，最后淡入。</summary>
+        /// <summary>确认反馈之后调用：淡出、切换场景、准备 UI 与音乐，最后淡入；若已有切换进行中则安全复用当前切换任务。</summary>
         public UniTask SwitchSceneAsync(SceneId target)
         {
             if (sceneTransition != null)
             {
-                if (transitionTarget != target) throw new InvalidOperationException("已有场景正在切换，请等待当前加载完成。");
+                if (transitionTarget != target)
+                    Debug.LogWarning($"[ShellGF] 已有场景切换正在进行（目标={transitionTarget}），已忽略并发切换请求（目标={target}）。");
                 return sceneTransition.Task;
             }
             transitionTarget = target;
@@ -168,30 +206,35 @@ namespace ShellGF.Game.Bootstrap
 
         private async UniTask SwitchSceneCoreAsync(SceneId target)
         {
-            bool inputWasEnabled = UI.InputEnabled;
+            UI.PushInputLock();
             try
             {
-                UI.InputEnabled = false;
                 Audio.StopMusic();
                 await UI.PrepareForSceneChangeAsync();
-                OnSceneResourcesReleasing?.Invoke();
+                if (UI == null || !UI.IsInitialized || Scenes == null || !Scenes.IsInitialized) return;
+                OnSceneChanging?.Invoke();
                 await Pool.ReleaseSceneResourcesAsync();
                 await Audio.ReleaseSceneResourcesAsync();
+                if (Scenes == null || !Scenes.IsInitialized) return;
                 await Scenes.SwitchAsync(target);
+                if (UI == null || !UI.IsInitialized || Scenes == null || !Scenes.IsInitialized) return;
+                OnSceneResourcesReleasing?.Invoke();
                 await PrepareSceneAsync();
+                if (UI == null || !UI.IsInitialized) return;
                 await UI.FadeInAsync();
             }
             finally
             {
                 sceneTransition = null;
-                EndLoading(inputWasEnabled);
+                EndLoading();
             }
         }
 
-        private void EndLoading(bool inputWasEnabled)
+        private void EndLoading()
         {
+            if (UI == null || !UI.IsInitialized) return;
             UI.ClearFade();
-            UI.InputEnabled = inputWasEnabled;
+            UI.PopInputLock();
         }
 
         private async UniTask PrepareSceneAsync()
@@ -235,12 +278,17 @@ namespace ShellGF.Game.Bootstrap
         {
             isAppPaused = pauseStatus;
             ApplyBackgroundAudioMute();
-            if (pauseStatus && autoSaveOnPauseOrQuit) TryAutoSave();
+            if (pauseStatus)
+            {
+                if (autoSaveOnPauseOrQuit) TryAutoSave();
+                TrySaveSettings();
+            }
         }
 
         private void OnApplicationQuit()
         {
             if (autoSaveOnPauseOrQuit) TryAutoSave();
+            TrySaveSettings();
         }
 
         private void TryAutoSave()
@@ -248,6 +296,13 @@ namespace ShellGF.Game.Bootstrap
             if (Instance != this || Saves == null || !Saves.IsInitialized) return;
             try { Saves.Save(); }
             catch (Exception error) { Debug.LogWarning($"[ShellGF] 自动存档失败：{error.Message}"); }
+        }
+
+        private void TrySaveSettings()
+        {
+            if (Instance != this || Settings == null || !Settings.IsInitialized) return;
+            try { Settings.Save(); }
+            catch (Exception error) { Debug.LogWarning($"[ShellGF] 保存设置失败：{error.Message}"); }
         }
 
         private void ApplyBackgroundAudioMute()

@@ -40,6 +40,7 @@ namespace ShellGF.Runtime.Audio
         private AudioId musicId;
         private UserSettings volumes;
         private int musicRequest;
+        private int pendingMusicRequest;
         private int soundRequest;
         private AsyncLazy sceneRelease;
         private bool shuttingDown;
@@ -105,7 +106,8 @@ namespace ShellGF.Runtime.Audio
             {
                 handle = await resources.LoadHandleAsync<AudioClip>(key);
                 if (shuttingDown) return null;
-                var value = handle.Value;
+                var value = handle != null ? handle.Value : null;
+                if (value == null) return null;
                 if (value.loadState != AudioDataLoadState.Loaded)
                 {
                     value.LoadAudioData();
@@ -205,10 +207,10 @@ namespace ShellGF.Runtime.Audio
         /// <summary>播放统一的按钮点击音效并等待结束；资源沿用 AudioCatalog 的 ButtonClick 映射。</summary>
         public UniTask PlayButtonSoundAsync() => PlaySoundToEndAsync(AudioId.ButtonClick);
 
-        /// <summary>等待本次音效自然结束；禁用音效时立即完成，主动停止时取消等待。</summary>
+        /// <summary>等待本次音效自然结束；禁用音效或模块未就绪时立即完成，主动停止时取消等待。</summary>
         public async UniTask PlaySoundToEndAsync(AudioId id)
         {
-            if (!volumes.SoundEnabled) return;
+            if (!IsInitialized || sceneRelease != null || shuttingDown || volumes == null || !volumes.SoundEnabled) return;
             int request = soundRequest;
             if (await GetClipAsync(id) == null) return;
             if (!IsInitialized || sceneRelease != null || shuttingDown || request != soundRequest || !clips.ContainsKey(id))
@@ -242,21 +244,41 @@ namespace ShellGF.Runtime.Audio
         public async UniTask PlayMusicAsync(AudioId id, bool loop = true)
         {
             int request = ++musicRequest;
-            if (await GetClipAsync(id) == null) return;
-            // 切歌或停止后，旧的加载结果仅保留缓存，不再反过来播放。
-            if (IsInitialized && sceneRelease == null && !shuttingDown && request == musicRequest && clips.ContainsKey(id))
-                PlayMusic(id, loop);
+            pendingMusicRequest = request;
+            try
+            {
+                if (await GetClipAsync(id) == null) return;
+                // 切歌或停止后，旧的加载结果仅保留缓存，不再反过来播放。
+                if (IsInitialized && sceneRelease == null && !shuttingDown && request == musicRequest && clips.ContainsKey(id))
+                {
+                    bool shouldPause = IsMusicPaused;
+                    PlayMusic(id, loop);
+                    if (shouldPause) PauseMusic();
+                }
+            }
+            finally
+            {
+                if (pendingMusicRequest == request) pendingMusicRequest = 0;
+            }
         }
 
         public bool IsPreloaded(AudioId id) => clips.ContainsKey(id);
 
-        /// <summary>暂停正在播放的背景音乐并保留位置；本次确实暂停时返回 true。</summary>
+        /// <summary>暂停正在播放或正在异步加载的背景音乐并保留位置；本次确实暂停时返回 true。</summary>
         public bool PauseMusic()
         {
-            if (!IsMusicPlaying) return false;
-            IsMusicPaused = true;
-            music.Pause();
-            return true;
+            if (IsMusicPlaying)
+            {
+                IsMusicPaused = true;
+                music.Pause();
+                return true;
+            }
+            if (!IsMusicPaused && pendingMusicRequest > 0 && pendingMusicRequest == musicRequest)
+            {
+                IsMusicPaused = true;
+                return true;
+            }
+            return false;
         }
 
         /// <summary>从暂停位置继续播放；已停止或替换的音乐不会被重新启动。</summary>
@@ -278,6 +300,7 @@ namespace ShellGF.Runtime.Audio
         public void StopMusic()
         {
             musicRequest++;
+            pendingMusicRequest = 0;
             ReturnSource(music);
             music = null;
             musicId = AudioId.None;

@@ -28,7 +28,7 @@ game.Settings.Save();                       // 保存语言选择
 
 Language 在 ShellGF.Runtime.Settings 命名空间。
 带参数的文案用 {0}、{1}，调用 Localization.Format(key, 参数)，各语言保留相同参数。
-Format 使用标准复合格式化，支持 {0:N2}、{0,8} 等数字格式和对齐，并按当前语言地区输出。params object[] 接口在传入 int、float 等值类型时会装箱，也可能创建参数数组；不适合每帧反复格式化。同一组参数可以复用数组，频繁变化的纯数字 TMP 文本使用其数值 SetText 重载。
+Format 使用标准复合格式化，支持 {0:N2}、{0,8} 等数字格式和对齐，并按当前语言地区输出；若译文占位符格式错误，会自动打印警告并回退原始模板，不中断界面刷新；模块未初始化或已关闭时 `Get` 安全返回 `[Key]`，无效地区代码自动回退 `InvariantCulture`。params object[] 接口在传入 int、float 等值类型时会装箱，也可能创建参数数组；不适合每帧反复格式化。同一组参数可以复用数组，频繁变化的纯数字 TMP 文本使用其数值 SetText 重载。
 LocalizedText 自动刷新；动态文字监听 Localization.Changed 后重新取词，界面关闭时解除监听。
 
 ## 删除文案或新增语言

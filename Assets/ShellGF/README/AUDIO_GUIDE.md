@@ -30,7 +30,7 @@ audio.StopSounds();
 
 音量、音乐及音效开关由 Settings 管理，修改后立即生效。
 禁用音乐会静音并保留播放位置。
-暂停窗口会真正暂停背景音乐，继续游戏时恢复；按钮音效仍正常播放。
+暂停窗口会真正暂停背景音乐（即使音乐仍处于 `PlayMusicAsync` 异步加载中也会在就绪后自动保持暂停），继续游戏时恢复；按钮音效仍正常播放。`PlaySoundToEndAsync` 在模块未初始化或音效关闭时安全返回。
 应用失焦或切后台时，`GameApplication` 会自动静音 `AudioListener`；WebGL 平台同时由 `AudioWebGLVisibilityBridge` 与 `Plugins/WebGL/ShellGFWebAudioVisibility.jslib` 监听浏览器 `visibilitychange` / `pagehide` / `pageshow` 挂起和恢复 WebAudio。
 
 停止播放仍保留缓存。转场清理“随场景释放”的音频，“常驻”保留到退出框架。

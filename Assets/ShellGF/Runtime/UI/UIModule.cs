@@ -29,6 +29,8 @@ namespace ShellGF.Runtime.UI
         private bool closingAll;
         private bool eventSystemRefreshPending;
         private int pending;
+        private int inputLockCount;
+        private bool baseInputEnabled = true;
 
         public bool IsInitialized { get; private set; }
         /// <summary>批量关闭或释放前通知关联功能结束当前场景中的请求。</summary>
@@ -41,16 +43,42 @@ namespace ShellGF.Runtime.UI
         public int WindowCount => windowStack.Count;
         public UIId CurrentWindow => windowStack.Count > 0 ? windowStack[windowStack.Count - 1].Config.Id : UIId.None;
         public Canvas Canvas => root != null ? root.Canvas : null;
-        /// <summary>控制整个 UI 根节点的控件交互；场景遮罩负责阻挡射线，切换结束恢复原值。</summary>
+        /// <summary>控制整个 UI 根节点的控件交互；场景遮罩负责阻挡射线，支持引用计数锁防止并发覆盖。</summary>
         public bool InputEnabled
         {
-            get => root != null && root.InputGroup.interactable;
+            get => root != null && root.InputGroup != null && root.InputGroup.interactable;
             set
             {
                 if (!IsInitialized) throw new InvalidOperationException("UI 模块尚未初始化或已经关闭。");
-                root.InputGroup.interactable = value;
-                if (!value && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+                baseInputEnabled = value;
+                ApplyInputEnabled();
             }
+        }
+        /// <summary>当前生效的引用计数输入锁层数。</summary>
+        public int InputLockCount => inputLockCount;
+
+        /// <summary>压入一层 UI 输入锁（与 PopInputLock 成对使用，避免并发过渡互相覆盖 InputEnabled）。</summary>
+        public void PushInputLock()
+        {
+            if (!IsInitialized) throw new InvalidOperationException("UI 模块尚未初始化或已经关闭。");
+            inputLockCount++;
+            ApplyInputEnabled();
+        }
+
+        /// <summary>弹出一层 UI 输入锁；模块已关闭时安全忽略，防止异步 finally 抛异常。</summary>
+        public void PopInputLock()
+        {
+            if (inputLockCount > 0) inputLockCount--;
+            if (!IsInitialized) return;
+            ApplyInputEnabled();
+        }
+
+        private void ApplyInputEnabled()
+        {
+            if (root == null || root.InputGroup == null) return;
+            bool enabled = baseInputEnabled && inputLockCount == 0;
+            root.InputGroup.interactable = enabled;
+            if (!enabled && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         }
         public EventSystem InputEventSystem { get; private set; }
         public bool OwnsEventSystem { get; private set; }
@@ -79,7 +107,10 @@ namespace ShellGF.Runtime.UI
         public UniTask FadeOutAsync() => root.FadeOutAsync();
         public UniTask FadeInAsync() => root.FadeInAsync();
         /// <summary>加载失败等流程中立即解除黑幕，避免继续阻挡输入。</summary>
-        public void ClearFade() => root.ClearFade();
+        public void ClearFade()
+        {
+            if (root != null) root.ClearFade();
+        }
 
         public UniTask InitializeAsync()
         {
@@ -250,7 +281,7 @@ namespace ShellGF.Runtime.UI
                     throw new InvalidOperationException($"界面 {entry.Config.Id} 的根物体必须有 UIPanel 派生组件。");
                 instance.SetActive(false);
                 entry.Panel = panel;
-                panel.Bind(entry.Scope, root, () => HideEntry(entry));
+                panel.Bind(entry.Scope, root, restore => HideEntry(entry, restore));
                 var layer = entry.Config.Layer switch
                 {
                     UILayer.Window => root.WindowLayer,
@@ -351,7 +382,7 @@ namespace ShellGF.Runtime.UI
             // 尚未完成第一次打开时没有可复用的完成状态，取消它并清理晚到的资源。
             if (entry.Loading || entry.Panel == null) { ReleaseEntry(entry); return; }
             entry.NotifyingClose = true;
-            try { entry.Panel.NotifyClosed(); }
+            try { entry.Panel.NotifyClosed(restoreWindow); }
             finally { entry.NotifyingClose = false; }
             if (restoreWindow) RemoveWindow(entry);
         }
@@ -375,6 +406,8 @@ namespace ShellGF.Runtime.UI
             SceneManager.sceneUnloaded -= OnSceneUnloaded;
             ReleaseAll();
             ClosingAll = null;
+            inputLockCount = 0;
+            baseInputEnabled = true;
             if (root != null) DestroyObject(root.gameObject);
             root = null;
             InputEventSystem = null;

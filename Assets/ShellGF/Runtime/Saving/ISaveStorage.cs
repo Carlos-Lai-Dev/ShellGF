@@ -9,5 +9,6 @@ namespace ShellGF.Runtime.Saving
         byte[] ReadBackup();
         void Write(byte[] bytes, bool rotateBackup);
         void RestoreFromBackup(byte[] backupBytes);
+        void QuarantineMain(string tag);
     }
 }
