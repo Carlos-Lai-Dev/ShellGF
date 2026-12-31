@@ -1,0 +1,6 @@
+{
+  "name": "ShellGF.Pooling",
+  "rootNamespace": "ShellGF.Runtime.Pooling",
+  "references": ["ShellGF.Runtime", "ShellGF.Resources", "UniTask", "Unity.Addressables"],
+  "autoReferenced": true
+}

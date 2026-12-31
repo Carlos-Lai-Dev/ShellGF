@@ -1,0 +1,6 @@
+{
+  "name": "ShellGF.Scenes",
+  "rootNamespace": "ShellGF.Runtime.Scenes",
+  "references": ["ShellGF.Runtime", "ShellGF.Resources", "UniTask"],
+  "autoReferenced": true
+}
