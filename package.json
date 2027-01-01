@@ -1,8 +1,8 @@
 {
   "name": "com.shellgf.core",
-  "version": "0.33.0",
+  "version": "0.34.0",
   "displayName": "ShellGF Core",
-  "description": "Lightweight, modular Unity game framework for single-player and WebGL/H5 games: Lifecycle, Settings, Encrypted Save, Addressables Resources, JSON Config, Localization, Audio, UI & Prompts, Object Pool, Scenes, and Editor Tooling.",
+  "description": "Lightweight, modular Unity game framework for single-player and WebGL/H5 games: Lifecycle, Settings, Encrypted Save, Addressables Resources, JSON Config, Localization, Audio, UI & Prompts, Object Pool, Scenes, Editor Tooling, and StarterGame Sample.",
   "unity": "2022.3",
   "keywords": [
     "framework",
@@ -23,5 +23,12 @@
     "com.unity.nuget.newtonsoft-json": "3.2.1",
     "com.unity.textmeshpro": "3.0.7",
     "com.unity.ugui": "1.0.0"
-  }
+  },
+  "samples": [
+    {
+      "displayName": "StarterGame (Complete Sample)",
+      "description": "Ready-to-run starter game setup: GameApplication bootstrap, 10 module components, Game*Keys, MenuScene & GameScene, 7 UI prefabs with bilingual drop-up language switcher, Catalog SOs, Save templates, and Excel/JSON config & localization samples. After importing, run ShellGF -> 工具 -> 初始化 StarterGame 示例.",
+      "path": "Samples~/StarterGame"
+    }
+  ]
 }

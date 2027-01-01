@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a3f1d7c4ace9d1418b6d68f9e87ac40, type: 3}
+  m_Name: AudioCatalog
+  m_EditorClassIdentifier: 
+  entries:
+  - id:
+      value: ButtonClick
+    clip:
+      m_AssetGUID: a46ea64434324c69a2d3866166532f66
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    preload: 1
+    lifetime: 1
+    volume: 1
+  - id:
+      value: MenuMusic
+    clip:
+      m_AssetGUID: 
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    preload: 0
+    lifetime: 0
+    volume: 1
+  - id:
+      value: GameMusic
+    clip:
+      m_AssetGUID: 
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    preload: 0
+    lifetime: 0
+    volume: 1

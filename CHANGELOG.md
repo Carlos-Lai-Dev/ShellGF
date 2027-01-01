@@ -1,5 +1,11 @@
 # ShellGF 版本记录
 
+## 0.34.0 — 内置 UPM 起步示例（StarterGame）与单仓库发布（2027-01-01）
+
+- **UPM 官方 `Samples~` 起步模板**：新增 `Samples~/StarterGame` 完整轻量示例（< 1 MB，包含 `GameApplication`、10 个模块组件、`Game*Keys`、`MenuScene` / `GameScene`、7 个 UI 预制体、Catalog SO、存档模板与 Excel/JSON 数据示例）；彻底剥离 44 MB 自定义字体、可选 DOTween 组件、新输入系统及第三方 3D/角色插件依赖，确保任意全新 Unity 项目零报错导入。
+- **一键示例初始化菜单**：在 `ShellGF.Editor` 新增 `StarterSampleSetup`（菜单 **ShellGF → 工具 → 初始化 StarterGame 示例**），自动登记示例 Addressables 资源、同步 `SceneCatalog` 与 Build Settings 场景，并为示例 UI 文本自动补齐目标工程的默认 TMP 字体。
+- **统一单仓库发布**：`Carlos-Lai-Dev/ShellGF` 正式作为唯一的纯净 UPM 核心包仓库，提供核心包 + 文档 + 内置 `Samples~` 一站式拉取体验。
+
 ## 0.33.0 — WebGL/H5 适配、统一 JSON 配置、独立导表窗口与稳定性加固（2026-12-31）
 
 - **独立 UPM 包抽离 (`com.shellgf.core`)**：

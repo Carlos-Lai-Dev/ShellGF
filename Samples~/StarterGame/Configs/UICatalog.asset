@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b21c999f43fea94c9665abf7dc818c9, type: 3}
+  m_Name: UICatalog
+  m_EditorClassIdentifier: 
+  entries:
+  - id:
+      value: MainMenuPanel
+    prefab:
+      m_AssetGUID: 52e46d8bd76443ef83e3c12cbf8a3d3c
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    layer: 0
+    lifetime: 0
+  - id:
+      value: GameplayPanel
+    prefab:
+      m_AssetGUID: 3d5b9a9c6d2f432ba73a34534670a0b1
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    layer: 0
+    lifetime: 0
+  - id:
+      value: SettingsWindow
+    prefab:
+      m_AssetGUID: 4e99e1509b8440d8a834da4836b5b68f
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    layer: 2
+    lifetime: 1
+  - id:
+      value: LanguageWindow
+    prefab:
+      m_AssetGUID: 5afc81bbc56546ffb23a409de8435b52
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    layer: 2
+    lifetime: 1
+  - id:
+      value: TipPopup
+    prefab:
+      m_AssetGUID: 4e0a361732b7415d815390c1dbeeb7f6
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    layer: 1
+    lifetime: 0
+  - id:
+      value: ConfirmationPopup
+    prefab:
+      m_AssetGUID: 4b01870c451b49c7b7939abbaa0db777
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    layer: 1
+    lifetime: 0
+  - id:
+      value: PauseWindow
+    prefab:
+      m_AssetGUID: fd382f4a9ffb47a2b9b9af9afcadbb71
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    layer: 2
+    lifetime: 0

@@ -1,0 +1,22 @@
+{
+  "headers": [
+    "Id",
+    "Context",
+    "price",
+    "stackLimit"
+  ],
+  "rows": [
+    {
+      "Id": "ItemPotion",
+      "Context": "示例：药水",
+      "price": "10",
+      "stackLimit": "99"
+    },
+    {
+      "Id": "ItemSword",
+      "Context": "示例：铁剑",
+      "price": "100",
+      "stackLimit": "1"
+    }
+  ]
+}

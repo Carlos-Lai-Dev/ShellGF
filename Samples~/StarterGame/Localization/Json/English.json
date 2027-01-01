@@ -1,0 +1,180 @@
+{
+    "entries": [
+        {
+            "key": "MenuBrand",
+            "text": "S H E L L G F  /  MAIN MENU"
+        },
+        {
+            "key": "GameTitle",
+            "text": "ShellGF"
+        },
+        {
+            "key": "MenuSubtitle",
+            "text": "Your next adventure starts here."
+        },
+        {
+            "key": "StartGame",
+            "text": "Start Game"
+        },
+        {
+            "key": "Settings",
+            "text": "Settings"
+        },
+        {
+            "key": "QuitGame",
+            "text": "Quit Game"
+        },
+        {
+            "key": "MenuFooter",
+            "text": "Ready? Let's begin."
+        },
+        {
+            "key": "NextStop",
+            "text": "NEXT STOP"
+        },
+        {
+            "key": "UnknownJourney",
+            "text": "An Unknown Journey"
+        },
+        {
+            "key": "MenuCardFooter",
+            "text": "MENU  /  01"
+        },
+        {
+            "key": "GameChapter",
+            "text": "GAME  /  02"
+        },
+        {
+            "key": "GameplayTitle",
+            "text": "Game Scene"
+        },
+        {
+            "key": "GameplayDescription",
+            "text": "Your game will take shape here."
+        },
+        {
+            "key": "ReturnToMenu",
+            "text": "Main Menu"
+        },
+        {
+            "key": "MasterVolume",
+            "text": "Master Volume"
+        },
+        {
+            "key": "MusicVolume",
+            "text": "Music Volume"
+        },
+        {
+            "key": "SoundVolume",
+            "text": "Sound Volume"
+        },
+        {
+            "key": "SettingsHint",
+            "text": "Changes apply immediately and are saved when you return."
+        },
+        {
+            "key": "Back",
+            "text": "Back"
+        },
+        {
+            "key": "MuteMusic",
+            "text": "Disable BGM"
+        },
+        {
+            "key": "MuteSounds",
+            "text": "Disable Sounds"
+        },
+        {
+            "key": "FullScreen",
+            "text": "Full Screen"
+        },
+        {
+            "key": "Resolution",
+            "text": "Resolution"
+        },
+        {
+            "key": "SaveFailed",
+            "text": "Save failed. Check file permissions and try again."
+        },
+        {
+            "key": "Language",
+            "text": "Language"
+        },
+        {
+            "key": "LanguageHint",
+            "text": "Choose a language. It applies now and saves when you return."
+        },
+        {
+            "key": "LanguageChinese",
+            "text": "简体中文"
+        },
+        {
+            "key": "LanguageEnglish",
+            "text": "English"
+        },
+        {
+            "key": "LanguageJapanese",
+            "text": "日本語"
+        },
+        {
+            "key": "LanguageKorean",
+            "text": "한국어"
+        },
+        {
+            "key": "LanguageChanged",
+            "text": "Language changed to {0}. Return to save."
+        },
+        {
+            "key": "LanguageWindowTitle",
+            "text": "Language Settings"
+        },
+        {
+            "key": "NoticeSaved",
+            "text": "Saved"
+        },
+        {
+            "key": "NoticeConfirmTitle",
+            "text": "Please confirm"
+        },
+        {
+            "key": "NoticeConfirm",
+            "text": "Confirm"
+        },
+        {
+            "key": "NoticeCancel",
+            "text": "Cancel"
+        },
+        {
+            "key": "NoticeQuit",
+            "text": "Quit the game?"
+        },
+        {
+            "key": "NoticeReturnMenu",
+            "text": "Return to the main menu?"
+        },
+        {
+            "key": "NoticeRestart",
+            "text": "Start over? Your current progress will be reset."
+        },
+        {
+            "key": "Pause",
+            "text": "Pause"
+        },
+        {
+            "key": "Paused",
+            "text": "Game Paused"
+        },
+        {
+            "key": "Resume",
+            "text": "Resume"
+        },
+        {
+            "key": "MainMenu",
+            "text": "Main Menu"
+        },
+        {
+            "key": "LoadingFailed",
+            "text": "Loading failed. Please try again."
+        }
+    ]
+}

@@ -1,6 +1,6 @@
-# ShellGF Core (`com.shellgf.core`)
+# ShellGF (`com.shellgf.core`)
 
-> 轻量、模块化、可直接通过 UPM 复用的 Unity 单机与 WebGL / H5 游戏基础框架。
+> 轻量、模块化、自带开箱即用示例场景（UPM `Samples~`）的 Unity 单机与 WebGL / H5 游戏基础框架。
 
 ShellGF Core 聚焦中小型单机游戏与微信/TapTap/浏览器 H5 游戏的共性基础设施，提供清晰的 **启动与生命周期管理**、**跨平台设置与加密存档**、**Addressables 资源所有权**、**统一 JSON 数值配置**、**Excel 本地化工作流**、**音频与 WebGL 防爆音适配**、**UI 分层/导航栈/提示队列**、**预制体对象池**、**原生场景切换** 与 **WebGL 构建自动加固**。
 
@@ -105,18 +105,26 @@ flowchart TD
 
 ### 方式一：通过 GitHub URL 安装（推荐）
 
-打开宿主项目的 `Packages/manifest.json`，在 `dependencies` 中添加 **UniTask** 与 **ShellGF Core**：
+打开宿主项目的 `Packages/manifest.json`，在 `dependencies` 中添加 **UniTask** 与 **ShellGF**：
 
 ```json
 {
   "dependencies": {
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
-    "com.shellgf.core": "https://github.com/Carlos-Lai-Dev/com.shellgf.core.git#v0.33.0"
+    "com.shellgf.core": "https://github.com/Carlos-Lai-Dev/ShellGF.git#v0.34.0"
   }
 }
 ```
 
 也可以在 Unity 编辑器中打开 **Window → Package Manager → `+` → Add package from git URL...** 依次添加上述两个 URL。
+
+### 导入内置起步示例（`Samples~ / StarterGame`）
+
+本包内置了不到 **1 MB** 的轻量完整起步示例（包含 `GameApplication` 入口、10 个模块装配组件、`Game*Keys`、`MenuScene` / `GameScene`、7 个 UI 预制体与双语上拉选择框、Catalog SO、存档模板与 Excel/JSON 示例，无 44 MB 大字体及第三方插件依赖）：
+
+1. 在 Unity 中打开 **Window → Package Manager**，选中 **ShellGF Core**，展开右侧 **Samples**，点击 **`StarterGame (Complete Sample)`** 的 **Import**。
+2. 点击 Unity 顶部菜单 **ShellGF → 工具 → 初始化 StarterGame 示例**（自动登记示例预制体与音效的 Addressables、同步 `SceneCatalog` 与 Build Settings 场景、并自动补齐目标工程默认 TMP 字体）。
+3. 打开导入目录中的 `Game/Scenes/MenuScene.unity` 点击 Play 即可运行体验全套菜单、设置、双语切换、暂停、存档与转场流程。
 
 ### 方式二：通过本地目录安装（多项目联调推荐）
 
@@ -279,6 +287,8 @@ com.shellgf.core/
 ├── Plugins/
 │   └── WebGL/
 │       └── ShellGFWebAudioVisibility.jslib
+├── Samples~/
+│   └── StarterGame/             # 可在 Package Manager 一键导入的完整轻量起步示例（< 1 MB）
 └── Documentation~/              # 各模块详细使用指南（带 ~ 后缀，不占用 Unity 导入开销）
 ```
 

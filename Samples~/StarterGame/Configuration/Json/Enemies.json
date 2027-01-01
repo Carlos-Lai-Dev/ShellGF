@@ -1,0 +1,22 @@
+{
+  "headers": [
+    "Id",
+    "Context",
+    "health",
+    "attack"
+  ],
+  "rows": [
+    {
+      "Id": "EnemyBasic",
+      "Context": "示例：普通敌人",
+      "health": "100",
+      "attack": "10"
+    },
+    {
+      "Id": "EnemyStrong",
+      "Context": "示例：强力敌人",
+      "health": "200",
+      "attack": "20"
+    }
+  ]
+}
