@@ -1,6 +1,21 @@
 {
-  "name": "ShellGF.Pooling",
-  "rootNamespace": "ShellGF.Runtime.Pooling",
-  "references": ["ShellGF.Runtime", "ShellGF.Resources", "UniTask", "Unity.Addressables"],
-  "autoReferenced": true
+    "name":  "ShellGF.Pooling",
+    "rootNamespace":  "ShellGF.Runtime.Pooling",
+    "references":  [
+                       "ShellGF.Runtime",
+                       "ShellGF.Resources",
+                       "UniTask",
+                       "Unity.Addressables"
+                   ],
+    "autoReferenced":  true,
+    "defineConstraints":  [
+                              "SHELLGF_UNITASK"
+                          ],
+    "versionDefines":  [
+                           {
+                               "name":  "com.cysharp.unitask",
+                               "expression":  "",
+                               "define":  "SHELLGF_UNITASK"
+                           }
+                       ]
 }

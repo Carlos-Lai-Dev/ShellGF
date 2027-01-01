@@ -1,0 +1,16 @@
+{
+  "name": "ShellGF.Editor.Dependencies",
+  "rootNamespace": "ShellGF.Editor.Dependencies",
+  "references": [],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false,
+  "versionDefines": [
+    {
+      "name": "com.cysharp.unitask",
+      "expression": "",
+      "define": "SHELLGF_UNITASK"
+    }
+  ]
+}

@@ -1,7 +1,32 @@
 {
-  "name": "ShellGF.Editor",
-  "rootNamespace": "ShellGF.Editor",
-  "references": ["UnityEngine.UI", "Unity.TextMeshPro", "ShellGF.Runtime", "ShellGF.UI", "ShellGF.Scenes", "ShellGF.Audio", "ShellGF.Resources", "ShellGF.Configuration", "ShellGF.Pooling", "ShellGF.Localization", "ShellGF.Saving", "Unity.Addressables.Editor"],
-  "includePlatforms": ["Editor"],
-  "autoReferenced": true
+    "name":  "ShellGF.Editor",
+    "rootNamespace":  "ShellGF.Editor",
+    "references":  [
+                       "UnityEngine.UI",
+                       "Unity.TextMeshPro",
+                       "ShellGF.Runtime",
+                       "ShellGF.UI",
+                       "ShellGF.Scenes",
+                       "ShellGF.Audio",
+                       "ShellGF.Resources",
+                       "ShellGF.Configuration",
+                       "ShellGF.Pooling",
+                       "ShellGF.Localization",
+                       "ShellGF.Saving",
+                       "Unity.Addressables.Editor"
+                   ],
+    "includePlatforms":  [
+                             "Editor"
+                         ],
+    "autoReferenced":  true,
+    "defineConstraints":  [
+                              "SHELLGF_UNITASK"
+                          ],
+    "versionDefines":  [
+                           {
+                               "name":  "com.cysharp.unitask",
+                               "expression":  "",
+                               "define":  "SHELLGF_UNITASK"
+                           }
+                       ]
 }

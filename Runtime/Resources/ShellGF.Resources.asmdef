@@ -1,6 +1,21 @@
 {
-  "name": "ShellGF.Resources",
-  "rootNamespace": "ShellGF.Runtime.Resources",
-  "references": ["ShellGF.Runtime", "UniTask", "Unity.Addressables", "Unity.ResourceManager"],
-  "autoReferenced": true
+    "name":  "ShellGF.Resources",
+    "rootNamespace":  "ShellGF.Runtime.Resources",
+    "references":  [
+                       "ShellGF.Runtime",
+                       "UniTask",
+                       "Unity.Addressables",
+                       "Unity.ResourceManager"
+                   ],
+    "autoReferenced":  true,
+    "defineConstraints":  [
+                              "SHELLGF_UNITASK"
+                          ],
+    "versionDefines":  [
+                           {
+                               "name":  "com.cysharp.unitask",
+                               "expression":  "",
+                               "define":  "SHELLGF_UNITASK"
+                           }
+                       ]
 }

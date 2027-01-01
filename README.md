@@ -94,8 +94,8 @@ flowchart TD
   - `com.unity.nuget.newtonsoft-json` (`3.2.1+`)
   - `com.unity.textmeshpro` (`3.0.7+`)
   - `com.unity.ugui` (`1.0.0+`)
-- **必需前置 Git 依赖**（由于 UPM 不支持在 `package.json` 内直接声明 Git URL 依赖，需在宿主工程的 `Packages/manifest.json` 中手动添加）：
-  - **[UniTask](https://github.com/Cysharp/UniTask)** (`2.5.11+`)
+- **自动补装的前置 Git 依赖**：
+  - **[UniTask](https://github.com/Cysharp/UniTask)** (`2.5.11+`)：首次通过单 URL 安装 ShellGF 时，内置引导器 `UniTaskDependencyBootstrap` 会零报错自动通过 UPM 补装 UniTask，无需手动配置第二个 URL；若处于离线环境也可通过菜单 `ShellGF → 工具 → 安装前置依赖 (UniTask)` 重试。
 - **可选依赖**：
   - **DOTween**（若工程中安装了 DOTween 并定义了 `DOTWEEN` 编译宏，UI 开关动画、按钮气泡动画与黑幕淡入淡出将自动生效；未安装亦可正常编译运行）。
 
@@ -103,20 +103,25 @@ flowchart TD
 
 ## 安装指南（UPM）
 
-### 方式一：通过 GitHub URL 安装（推荐）
+### 方式一：通过 Unity Package Manager 单个 Git URL 安装（推荐）
 
-打开宿主项目的 `Packages/manifest.json`，在 `dependencies` 中添加 **UniTask** 与 **ShellGF**：
+在 Unity 编辑器中打开 **Window → Package Manager → `+` → Add package from git URL...**，直接粘贴**这 1 个地址**即可：
+
+```text
+https://github.com/Carlos-Lai-Dev/ShellGF.git#v0.34.1
+```
+
+> Unity 会自动解析并安装 `Addressables`、`TextMeshPro`、`Newtonsoft.Json`、`uGUI` 这 4 个官方包；若目标项目尚未安装 `UniTask`，ShellGF 内置的依赖引导器会自动通过 UPM 补装 `UniTask` 并在完成后自动激活全部核心程序集（全程零红错）。
+
+若更习惯直接编辑宿主项目的 `Packages/manifest.json`，也可手动写入：
 
 ```json
 {
   "dependencies": {
-    "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
-    "com.shellgf.core": "https://github.com/Carlos-Lai-Dev/ShellGF.git#v0.34.0"
+    "com.shellgf.core": "https://github.com/Carlos-Lai-Dev/ShellGF.git#v0.34.1"
   }
 }
 ```
-
-也可以在 Unity 编辑器中打开 **Window → Package Manager → `+` → Add package from git URL...** 依次添加上述两个 URL。
 
 ### 导入内置起步示例（`Samples~ / StarterGame`）
 

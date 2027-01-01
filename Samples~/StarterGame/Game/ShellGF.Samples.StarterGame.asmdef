@@ -1,6 +1,29 @@
-﻿{
-  "name": "ShellGF.Samples.StarterGame",
-  "rootNamespace": "ShellGF.Samples.StarterGame",
-  "references": ["ShellGF.Runtime", "ShellGF.Resources", "ShellGF.Configuration", "ShellGF.Audio", "ShellGF.UI", "ShellGF.Scenes", "ShellGF.Pooling", "ShellGF.Localization", "ShellGF.Saving", "UniTask", "UnityEngine.UI", "Unity.TextMeshPro"],
-  "autoReferenced": true
+{
+    "name":  "ShellGF.Samples.StarterGame",
+    "rootNamespace":  "ShellGF.Samples.StarterGame",
+    "references":  [
+                       "ShellGF.Runtime",
+                       "ShellGF.Resources",
+                       "ShellGF.Configuration",
+                       "ShellGF.Audio",
+                       "ShellGF.UI",
+                       "ShellGF.Scenes",
+                       "ShellGF.Pooling",
+                       "ShellGF.Localization",
+                       "ShellGF.Saving",
+                       "UniTask",
+                       "UnityEngine.UI",
+                       "Unity.TextMeshPro"
+                   ],
+    "autoReferenced":  true,
+    "defineConstraints":  [
+                              "SHELLGF_UNITASK"
+                          ],
+    "versionDefines":  [
+                           {
+                               "name":  "com.cysharp.unitask",
+                               "expression":  "",
+                               "define":  "SHELLGF_UNITASK"
+                           }
+                       ]
 }

@@ -1,6 +1,18 @@
 {
-  "name": "ShellGF.Runtime",
-  "rootNamespace": "ShellGF.Runtime",
-  "references": ["UniTask"],
-  "autoReferenced": true
+    "name":  "ShellGF.Runtime",
+    "rootNamespace":  "ShellGF.Runtime",
+    "references":  [
+                       "UniTask"
+                   ],
+    "autoReferenced":  true,
+    "defineConstraints":  [
+                              "SHELLGF_UNITASK"
+                          ],
+    "versionDefines":  [
+                           {
+                               "name":  "com.cysharp.unitask",
+                               "expression":  "",
+                               "define":  "SHELLGF_UNITASK"
+                           }
+                       ]
 }

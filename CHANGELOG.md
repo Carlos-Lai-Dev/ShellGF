@@ -1,5 +1,10 @@
 # ShellGF 版本记录
 
+## 0.34.1 — 单 Git URL 一键安装（UniTask 自动补装引导）（2027-01-01）
+
+- **真正单 URL 安装体验**：为所有依赖 UniTask 的程序集添加 `versionDefines`（`com.cysharp.unitask` → `SHELLGF_UNITASK`）与 `defineConstraints: ["SHELLGF_UNITASK"]`，并新增零依赖编辑器引导程序集 `ShellGF.Editor.Dependencies`（`UniTaskDependencyBootstrap`）。
+- 用户在 Unity Package Manager 中仅粘贴 1 个 `https://github.com/Carlos-Lai-Dev/ShellGF.git` URL 即可零红错导入；官方包（Addressables / TMP / Newtonsoft / uGUI）由 `package.json` 自动拉取，缺失 `UniTask` 时自动通过 `Client.Add` 补装并在完成后激活编译，同时提供菜单 `ShellGF → 工具 → 安装前置依赖 (UniTask)` 供离线重试。
+
 ## 0.34.0 — 内置 UPM 起步示例（StarterGame）与单仓库发布（2027-01-01）
 
 - **UPM 官方 `Samples~` 起步模板**：新增 `Samples~/StarterGame` 完整轻量示例（< 1 MB，包含 `GameApplication`、10 个模块组件、`Game*Keys`、`MenuScene` / `GameScene`、7 个 UI 预制体、Catalog SO、存档模板与 Excel/JSON 数据示例）；彻底剥离 44 MB 自定义字体、可选 DOTween 组件、新输入系统及第三方 3D/角色插件依赖，确保任意全新 Unity 项目零报错导入。
