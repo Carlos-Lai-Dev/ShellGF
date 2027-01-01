@@ -1,5 +1,10 @@
 # ShellGF 版本记录
 
+## 0.34.2 — 全面切换为免费版 DOTween 并清理残留第三方引用（2027-01-01）
+
+- **移除 DOTween Pro 反射依赖，全面支持免费版 DOTween**：重构 `UITweenPlayback`、`UIRoot` 与 `UIPanel`，直接基于免费版 `DG.Tweening.DOTween.To` 实现面板开关淡入淡出+弹性缩放、按钮 Yoyo 气泡反馈与场景黑幕淡入淡出，彻底移除对付费插件 `DOTweenAnimation` 组件的反射依赖；未安装 DOTween 时仍保持零报错静默跳过。
+- **清理文档残留**：移除 `Documentation~/MODULE_GUIDE.md` 中残留的 `PSXDIY` 与 `ECM2` 第三方文档死链，更新 `Documentation~/UI_ANIMATION_GUIDE.md` 为免费版 DOTween 配置说明。
+
 ## 0.34.1 — 单 Git URL 一键安装（UniTask 自动补装引导）（2027-01-01）
 
 - **真正单 URL 安装体验**：为所有依赖 UniTask 的程序集添加 `versionDefines`（`com.cysharp.unitask` → `SHELLGF_UNITASK`）与 `defineConstraints: ["SHELLGF_UNITASK"]`，并新增零依赖编辑器引导程序集 `ShellGF.Editor.Dependencies`（`UniTaskDependencyBootstrap`）。

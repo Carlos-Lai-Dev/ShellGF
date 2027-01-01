@@ -54,11 +54,10 @@ namespace ShellGF.Runtime.UI
         public bool IsClosing => state == PanelState.Closing;
         internal bool CloseRequested => closeRequested;
         public CanvasGroup Visibility { get; private set; }
-        public Component OpeningAnimation => uiRoot != null ? uiRoot.OpeningAnimation : null;
-        public Component ClosingAnimation => uiRoot != null ? uiRoot.ClosingAnimation : null;
-        public Component ButtonAnimation => uiRoot != null ? uiRoot.ButtonAnimation : null;
-        public bool HasOpeningAnimation => UITweenPlayback.IsAvailable(OpeningAnimation);
-        public bool HasClosingAnimation => UITweenPlayback.IsAvailable(ClosingAnimation);
+        public bool HasOpeningAnimation =>
+            UITweenPlayback.IsDotweenEnabled && uiRoot != null && uiRoot.EnablePanelTransition && uiRoot.OpenDuration > 0f;
+        public bool HasClosingAnimation =>
+            UITweenPlayback.IsDotweenEnabled && uiRoot != null && uiRoot.EnablePanelTransition && uiRoot.CloseDuration > 0f;
         public float OpeningAlpha => uiRoot != null ? uiRoot.OpeningAlpha : 0f;
         internal void CancelPendingClose()
         {
@@ -69,8 +68,12 @@ namespace ShellGF.Runtime.UI
         /// <summary>可直接绑定关闭按钮；隐藏后保留实例和资源，重复关闭安全。</summary>
         public void RequestClose() => close?.Invoke(true);
 
-        /// <summary>使用 UIRoot 的统一模板播放当前按钮；未配置动画则直接完成。</summary>
-        public UniTask PlayButtonAnimationAsync(Transform button) => UITweenPlayback.PlayAsync(ButtonAnimation, button);
+        /// <summary>使用 UIRoot 的免费版 DOTween 参数播放当前按钮气泡反馈；未启用或无 DOTween 时直接完成。</summary>
+        public UniTask PlayButtonAnimationAsync(Transform button)
+        {
+            if (uiRoot == null || !uiRoot.EnableButtonBubble) return UniTask.CompletedTask;
+            return UITweenPlayback.PlayButtonBubbleAsync(button, uiRoot.ButtonScale, uiRoot.ButtonHalfDuration);
+        }
 
         /// <summary>按钮的统一表现，派生基类可在这里组合音效；业务回调不需要等待。</summary>
         protected virtual UniTask PlayButtonFeedbackAsync(Button button) => PlayButtonAnimationAsync(button.transform);
@@ -185,7 +188,7 @@ namespace ShellGF.Runtime.UI
             {
                 Visibility.alpha = OpeningAlpha;
                 PlayBubbleScale(opening: true);
-                PlayAutomatic(OpeningAnimation, true);
+                PlayAutomatic(true);
                 return;
             }
             CompleteOpen();
@@ -239,7 +242,7 @@ namespace ShellGF.Runtime.UI
             if (HasClosingAnimation)
             {
                 PlayBubbleScale(opening: false);
-                PlayAutomatic(ClosingAnimation, false);
+                PlayAutomatic(false);
                 return;
             }
             CompleteClose();
@@ -268,13 +271,17 @@ namespace ShellGF.Runtime.UI
             if (closeCompleted != null) await closeCompleted.Task;
         }
 
-        private void PlayAutomatic(Component animation, bool opening)
+        private void PlayAutomatic(bool opening)
         {
             var expectedState = opening ? PanelState.Opening : PanelState.Closing;
-            if (this == null || state != expectedState) return;
-            var next = UITweenPlayback.Create(animation,
+            if (this == null || state != expectedState || uiRoot == null) return;
+            float duration = opening ? uiRoot.OpenDuration : uiRoot.CloseDuration;
+            var next = UITweenPlayback.CreateCanvasFade(
+                Visibility,
+                opening ? 1f : 0f,
+                duration,
                 opening ? (Action)CompleteOpen : CompleteClose,
-                () => CompleteInterruptedAnimation(opening), transform);
+                () => CompleteInterruptedAnimation(opening));
             if (next == null)
             {
                 CompleteInterruptedAnimation(opening);

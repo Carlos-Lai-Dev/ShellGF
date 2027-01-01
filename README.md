@@ -17,7 +17,7 @@ ShellGF Core 聚焦中小型单机游戏与微信/TapTap/浏览器 H5 游戏的�
   - `IResourceLoader`：功能模块面向接口加载，既支持 Addressables 生产环境，也便于脱离 Addressables 做纯内存 EditMode 单元测试。
 - **开箱即用的 WebGL / H5 工程化支持**：内置 `ShellGFWebAudioVisibility.jslib` 切后台音频挂起与 `DynamicsCompressorNode` 母线防爆音限幅，以及构建前后自动清理旧哈希残留、注入全屏自适应、HarmonyOS UA 识别、DPR 上限、页内错误浮层与 `version.json` 防缓存检新的 `WebGLTouchGuardPostBuild`。
 - **高效编辑器工作流**：全套 Catalog 自定义 Inspector、独立 Excel 导表窗口（支持数值配置与多语言，无需安装 Office）、一键批量替换字体工具与运行时只读存档监视面板。
-- **DOTween 完全可选**：框架内通过 `#if DOTWEEN` 条件反射集成 UI 开关与按钮动画，未安装 DOTween 时自动跳过，零编译依赖。
+- **免费版 DOTween 完全可选**：框架内通过 `#if DOTWEEN` 直接调用免费版 DOTween API（`DOTween.To`）实现 UI 开关、按钮气泡与黑幕淡入淡出，**无需 DOTween Pro**；未安装 DOTween 时自动跳过，零编译依赖。
 
 ---
 
@@ -97,7 +97,7 @@ flowchart TD
 - **自动补装的前置 Git 依赖**：
   - **[UniTask](https://github.com/Cysharp/UniTask)** (`2.5.11+`)：首次通过单 URL 安装 ShellGF 时，内置引导器 `UniTaskDependencyBootstrap` 会零报错自动通过 UPM 补装 UniTask，无需手动配置第二个 URL；若处于离线环境也可通过菜单 `ShellGF → 工具 → 安装前置依赖 (UniTask)` 重试。
 - **可选依赖**：
-  - **DOTween**（若工程中安装了 DOTween 并定义了 `DOTWEEN` 编译宏，UI 开关动画、按钮气泡动画与黑幕淡入淡出将自动生效；未安装亦可正常编译运行）。
+  - **免费版 DOTween**（若工程中安装了免费版 DOTween 并定义了 `DOTWEEN` 编译宏，UI 开关动画、按钮气泡动画与黑幕淡入淡出将自动生效，无需 DOTween Pro；未安装亦可正常编译运行）。
 
 ---
 
@@ -108,7 +108,7 @@ flowchart TD
 在 Unity 编辑器中打开 **Window → Package Manager → `+` → Add package from git URL...**，直接粘贴**这 1 个地址**即可：
 
 ```text
-https://github.com/Carlos-Lai-Dev/ShellGF.git#v0.34.1
+https://github.com/Carlos-Lai-Dev/ShellGF.git#v0.34.2
 ```
 
 > Unity 会自动解析并安装 `Addressables`、`TextMeshPro`、`Newtonsoft.Json`、`uGUI` 这 4 个官方包；若目标项目尚未安装 `UniTask`，ShellGF 内置的依赖引导器会自动通过 UPM 补装 `UniTask` 并在完成后自动激活全部核心程序集（全程零红错）。
@@ -118,7 +118,7 @@ https://github.com/Carlos-Lai-Dev/ShellGF.git#v0.34.1
 ```json
 {
   "dependencies": {
-    "com.shellgf.core": "https://github.com/Carlos-Lai-Dev/ShellGF.git#v0.34.1"
+    "com.shellgf.core": "https://github.com/Carlos-Lai-Dev/ShellGF.git#v0.34.2"
   }
 }
 ```

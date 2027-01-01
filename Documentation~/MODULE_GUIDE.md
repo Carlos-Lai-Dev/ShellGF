@@ -41,9 +41,5 @@ GameBootstrap
 | Pool | [对象池](POOL_GUIDE.md) |
 | Scenes | [场景](SCENE_GUIDE.md) |
 
-独立视觉插件：[PSX DIY 场景与导出](PSXDIY_GUIDE.md)，不参与 GameBootstrap 模块初始化。
-
-第三方角色插件：[ECM2 角色动画配置](ECM2_ANIMATION_GUIDE.md)，用于示例角色的移动与步频同步，不参与框架模块初始化。
-
 业务仍通过 `GameApplication.Instance.Audio`、`UI` 等原入口使用模块。
 手动加载任意资源可直接使用 `GameApplication.Instance.Resources.LoadAsync<T>(资源引用)` 或 `InstantiateAsync(预制体引用)`，默认在请求所属场景卸载后自动释放；需要跨场景保留时传入 `ResourceLifetime.Persistent`。不返回 Handle，普通业务无需手动 Dispose。配置、代码示例与各模块清理时机见 [RESOURCE_GUIDE.md](RESOURCE_GUIDE.md)。

@@ -1,35 +1,29 @@
-# UI 动画配置
+# UI 动画与转场黑幕（免费版 DOTween）
 
-## 在哪里改
+ShellGF 的 UI 开关动画、原生按钮点击气泡反馈与切场景黑幕淡入淡出均直接基于**免费版 DOTween**（`DG.Tweening.DOTween.To`）实现，**无需购买或安装 DOTween Pro**，也无需向任何面板或按钮挂载动画组件。
 
-打开 `Prefabs/UI/UIRoot.prefab`，在根组件中设置：
+## 启用方式
 
-- Opening Animation：界面打开动画。
-- Closing Animation：界面关闭动画。
-- Button Animation：按钮点击动画。
-- Opening Alpha：打开动画开始时的透明度。
+1. 在目标 Unity 工程中安装免费版 **DOTween**（Asset Store 免费版即可），并在 DOTween Utility Panel 点击 **Setup DOTween...**。
+2. 确保工程 Scripting Define Symbols 包含 `DOTWEEN` 宏（或在安装了 DOTween 后手动添加 `DOTWEEN`）。
+3. 未安装 DOTween 时，所有动画调用都会静默跳过，面板、按钮和切场景依然正常立即可用，零编译报错。
 
-动画引用留空就跳过。共用动画只在 UIRoot 配置，不需要给每个按钮重复挂组件。
+## 配置位置（`UIRoot.prefab`）
 
-## 修改和预览
+选中 `UIRoot` 预制体根节点，直接在 Inspector 中调整以下参数即可全局生效：
 
-1. 在 AnimationPreview 下找到 PanelPreview 或 ButtonPreview。
-2. 在 DOTween Animation 中调整时长、缓动和目标值。
-3. 关闭 AutoGenerate、AutoPlay，启用 Independent Update，循环次数设为有限次。
-4. 用 DOTween 的 Preview Controls 预览，结束后 Stop。
+- **统一 UI 动画**
+  - `Enable Panel Transition`：是否启用面板打开/关闭的淡入淡出与弹性缩放。
+  - `Open Duration` / `Close Duration`：打开与关闭动画时长（秒）；设为 `0` 表示无动画立即完成。
+  - `Opening Alpha`：面板开始淡入时的初始透明度（默认 `0`）。
+  - `Enable Button Bubble`：是否启用原生 `Button` 点击时的统一 Yoyo 气泡缩放。
+  - `Button Scale` / `Button Half Duration`：按钮放大倍率（默认 `1.12`）与单程时长（默认 `0.1s`）。
+- **场景黑幕**
+  - `Fade Group`：全屏黑幕节点的 `CanvasGroup`。
+  - `Fade Out Duration` / `Fade In Duration`：转场黑幕淡出（默认 `0.25s`）与淡入（默认 `0.3s`）时长。
 
-预览淡入前将 Alpha 设为 0，淡出前设为 1，按钮缩放预览前设为 1。
-预览节点只在编辑器使用，运行时自动隐藏。
+## 生命周期特性
 
-面板和按钮的边框使用空心九宫格 Image（Sliced、关闭 Fill Center），不要在实心背景上添加白色 Outline，避免透明度动画中出现整块发白。
-
-## 实际播放
-
-打开、关闭和点击时由框架自动播放，不用手动绑定播放或完成回调。
-按钮动画和音效同时开始，全部结束后才执行按钮业务。
-动画按完成或中断回调结束，不设置超时，也不会因播放时间过长自动释放窗口。
-
-DOTween Animation 保持可选反射接入。固定布尔参数只装箱一次，CreateTween 复用只读参数数组；不重定向目标时跳过模板快照读取。反射读取布尔、整数等字段仍可能装箱，创建 Tween 和回调对象也有分配，不应把整个播放流程视为零 GC。
-
-场景黑幕在 UIRoot/Fade 上单独配置：Fade Out 变黑，Fade In 恢复画面。
-首次进入菜单时黑幕默认全黑，UI 和音乐准备完成后播放 Fade In；后续转场先播放 Fade Out，准备完成后播放 Fade In。不显示加载文字或进度条。LoadingRoot 是加载中界面的临时父节点。
+- 所有 UI 与黑幕动画均使用 `SetUpdate(true)`，因此在打开暂停窗口将 `Time.timeScale = 0` 后，按钮气泡和窗口关闭动画仍会流畅播放。
+- 按钮点击期间会自动临时锁定当前面板 `CanvasGroup.interactable`，待按钮气泡动画与音效完成后再执行原业务 `onClick` 回调，防止双击连点。
+- 若在动画播放中途关闭或销毁面板，框架会自动 `Kill` 对应 Tween 并还原原始缩放姿态，不会留下缩放偏移。

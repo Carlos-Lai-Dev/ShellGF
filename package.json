@@ -1,6 +1,6 @@
 {
   "name": "com.shellgf.core",
-  "version": "0.34.1",
+  "version": "0.34.2",
   "displayName": "ShellGF Core",
   "description": "Lightweight, modular Unity game framework for single-player and WebGL/H5 games: Lifecycle, Settings, Encrypted Save, Addressables Resources, JSON Config, Localization, Audio, UI & Prompts, Object Pool, Scenes, Editor Tooling, and StarterGame Sample.",
   "unity": "2022.3",
